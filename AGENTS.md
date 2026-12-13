@@ -2,7 +2,7 @@
 
 `docs/ARCHITECTURE.md` is the design. Read it before working. If you disagree with it, say so and wait; do not silently deviate.
 
-- Work on one phase at a time, then stop and report.
+- Work sequentially through Phases 3–8. After a successful regression run, commit a local checkpoint and proceed automatically. Fix regressions before advancing. Stop for a genuine blocker requiring user intervention or after the final report. Keep Git operations local.
 - TDD: write a test, run it, see it fail for the right reason, commit `test:`. Then the minimum code to pass, commit `feat:`. Then `refactor:` if useful.
 - Never write implementation before its test. Never squash, amend dates or rewrite history.
 - Small commits with messages that explain why.
