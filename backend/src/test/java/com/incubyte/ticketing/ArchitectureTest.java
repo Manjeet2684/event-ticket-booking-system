@@ -20,10 +20,10 @@ class ArchitectureTest {
         noClasses().that().resideInAPackage("..domain..")
                 .should().dependOnClassesThat().resideInAnyPackage(
                         "org.springframework..", "..application..", "..adapter..")
-                .allowEmptyShould(true).check(production);
+                .check(production);
 
         noClasses().that().resideInAPackage("..application..")
                 .should().dependOnClassesThat().resideInAPackage("..adapter..")
-                .allowEmptyShould(true).check(production);
+                .check(production);
     }
 }

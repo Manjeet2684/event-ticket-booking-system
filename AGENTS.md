@@ -1,13 +1,10 @@
-# Rules for the coding agent
+# Contribution guidelines
 
-`docs/ARCHITECTURE.md` is the design. Read it before working. If you disagree with it, say so and wait; do not silently deviate.
+Follow the [architecture](docs/ARCHITECTURE.md) and [design decisions](docs/DECISIONS.md).
+Discuss changes to the agreed design before implementation.
 
-- Work sequentially through Phases 3–8. After a successful regression run, commit a local checkpoint and proceed automatically. Fix regressions before advancing. Stop for a genuine blocker requiring user intervention or after the final report. Keep Git operations local.
-- TDD: write a test, run it, see it fail for the right reason, commit `test:`. Then the minimum code to pass, commit `feat:`. Then `refactor:` if useful.
-- Never write implementation before its test. Never squash, amend dates or rewrite history.
-- Small commits with messages that explain why.
-- Every commit that used AI ends with two empty lines and then one `Co-authored-by: <Tool> <AI@users.noreply.github.com>` line for each tool that actually contributed to it (Codex, Claude, ChatGPT). Credit no tool that did not.
-- Verify library versions and APIs against what is installed. Do not guess.
-- No code copied from other repositories. No secrets in Git.
-- Comments explain why, not what.
-- Report real test results. If something fails, say so.
+- For behavior changes, write and run a failing regression test first. Commit the test, the implementation that passes it and any subsequent refactoring as distinct steps.
+- Keep commits small, explain their purpose and preserve the original history. Keep Git operations local.
+- Verify dependency versions against the installed toolchain and report actual test results.
+- Keep credentials and generated build output out of Git. Preserve original assessment conversations in `prompts/`.
+- For each AI-assisted commit, leave two empty lines before the trailers. Use one `Co-authored-by: <Tool> <AI@users.noreply.github.com>` trailer per contributing tool.

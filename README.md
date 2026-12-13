@@ -91,39 +91,17 @@ and aborts startup if an ordinary user owns the email.
 
 ## Architecture
 
-The backend is a modular monolith. Web adapters validate requests, application services own transactions,
-and JDBC adapters execute parameterized SQL. Identity issues one-hour HS256 tokens with a UUID subject.
-Spring Security validates the signature, expiry, issuer, audience and role. Event management owns seat changes.
-Booking uses the event inventory interface inside the same PostgreSQL transaction.
+The backend separates identity, event inventory and booking into three modules. Each booking
+locks the event row, checks the start time and available seats, and records the purchase price
+in the same PostgreSQL transaction. Cancellation restores seats exactly once. The inventory
+rule is **available seats + confirmed tickets = capacity**.
 
-For an existing event, writes lock its row before reading the clock. Under `READ COMMITTED`, the booking
-path conditionally decrements available seats and saves the returned unit price and total together.
-Only the owner can cancel. A conditional status change returns the seats exactly once. A failure in
-either write rolls back the transaction. The invariant is **available seats + confirmed tickets = capacity**.
-Confirmed tickets block deletion. Cancelled history keeps the event row hidden from listings and reserves its code.
-Events with no bookings can be removed completely.
+The frontend keeps the bearer token in `sessionStorage` so the session survives a tab reload.
+An injected script could read it. Each sign-in gets a separate query cache, which the app clears
+on logout or expiry. If a booking request is interrupted, check **My bookings** before retrying.
 
-React Router protects the screens. Each signed-in session gets a separate TanStack Query cache that is
-cleared on sign-out or expiry. The bearer token in `sessionStorage` survives a reload within the tab.
-An injected script could read it. An HttpOnly cookie would prevent direct token reads and require a
-different CSRF strategy. The API enforces authorization independently of the UI.
-
-### Protected API
-
-All paths below start with `/api`. See the [API contract](docs/ARCHITECTURE.md#7-api-contract)
-for field limits, response shapes and RFC 9457 errors.
-
-| Route | Access and behavior |
-| --- | --- |
-| `GET /events`, `GET /events/search` | Signed-in users. Combine `name`, `venue`, `category`, `dateFrom`, `dateTo`, `minPrice` and `maxPrice`. Text matches literal substrings case-insensitively. Dates are inclusive India-local calendar days. |
-| `POST /events`, `PUT /events/{id}`, `DELETE /events/{id}` | Admin. Codes are trimmed, uppercased and unique. Supply a future ISO timestamp with an offset. Edits preserve inventory. |
-| `POST /events/{id}/add-seats` | Admin. Send `{"seats":5}`. Total capacity is capped at 100,000. |
-| `POST /events/{id}/book` | Signed-in users. Send `{"tickets":2}`. Counts must be positive JSON integers. |
-| `GET /bookings/me`, `POST /bookings/{id}/cancel` | Owner only. History includes confirmed and cancelled tickets. Booking and cancellation close at the start instant. |
-
-The [design decisions](docs/DECISIONS.md) explain the trade-offs. Optional idempotency and rate limiting
-are deferred. The client disables pending actions and automatic retries. After an interrupted booking,
-check **My bookings** before submitting again.
+See the [API contract](docs/ARCHITECTURE.md#api-contract) for routes, filters, validation limits and
+error responses, and the [design decisions](docs/DECISIONS.md) for pricing, locking and scope.
 
 ## Verify
 
