@@ -1,0 +1,144 @@
+We have completed Phases 1–8 locally. Perform the final pre-submission engineering, security and quality audit.
+
+Baseline:
+- 85 passing automated tests.
+- 98.64% backend line coverage.
+- 94.17% frontend line coverage.
+- 26 local commits.
+- Latest reported commit: 55b2e9f.
+
+Do not repeat development phases or redesign the architecture. I have limited time because of an examination.
+
+## 1. Security audit
+
+Inspect the actual implementation and safely test against isolated local services for:
+
+- Authentication bypass and JWT tampering.
+- Privilege escalation and unauthorized administrative operations.
+- Unauthorized access to or cancellation of another user's bookings.
+- SQL injection and XSS.
+- Password handling and sensitive information exposure.
+- Malformed JSON, numeric coercion and integer overflow.
+- CORS and security configuration.
+- Cross-user frontend cache leakage.
+- Secrets accidentally committed anywhere in Git history.
+- Known Maven and npm dependency vulnerabilities.
+
+Distinguish confirmed defects from theoretical risks. If dependency scanning tools or advisory services are unavailable, report that limitation rather than claiming a clean scan.
+
+## 2. Business logic and concurrency audit
+
+Verify:
+- Event-code uniqueness.
+- Booking and cancellation start-time restrictions.
+- Historical booking price integrity.
+- Inventory consistency.
+- Capacity limits.
+- Concurrent booking and cancellation.
+- Booking versus event deletion races.
+- Transaction rollback guarantees.
+- Search and filtering correctness.
+
+Repeat the existing concurrency tests multiple times to check for intermittent failures.
+
+Inspect why the authorization test count decreased from 11 in Phase 2 to 9 in the final implementation. Confirm that no meaningful security coverage was removed.
+
+## 3. Fix confirmed defects
+
+Fix genuine correctness, security and assessment-compliance issues using regression tests and minimal implementation changes.
+
+Do not introduce speculative fixes, unnecessary abstractions or additional features.
+
+Do not implement optional idempotency, rate limiting, OpenAPI or deployment.
+
+## 4. Final automated verification
+
+Run:
+- Complete Maven clean verify.
+- All PostgreSQL integration tests.
+- All concurrency and rollback tests.
+- JaCoCo coverage generation.
+- npm ci.
+- Complete frontend tests with coverage.
+- TypeScript compilation.
+- Frontend production build.
+- Docker Compose configuration validation.
+- Maven and npm dependency security checks where supported.
+
+Investigate and resolve any genuine regression failures.
+
+## 5. Final live browser verification
+
+Start the complete application using isolated test data.
+
+Verify:
+- User registration and login.
+- Administrator login.
+- Event creation, editing, search and filtering.
+- Seat addition.
+- Ticket booking and sold-out prevention.
+- My Bookings.
+- Cancellation and correct seat restoration.
+- Unauthorized operation rejection.
+- Logout and account switching.
+- Responsive mobile layouts.
+- Browser console errors and failed network requests.
+
+Verify that existing screenshots accurately represent the final application. Regenerate them only if necessary.
+
+Stop temporary services after verification. Preserve my existing databases and credentials.
+
+## 6. Submission compliance
+
+Cross-check every mandatory requirement in the original Incubyte assessment against the actual repository.
+
+Verify:
+- README accuracy and reproducible setup instructions.
+- Actual test report and coverage figures.
+- Screenshots.
+- My AI Usage section.
+- Genuine TDD commit history.
+- Required AI co-authorship.
+- Fresh repository history.
+- No unnecessary AI branding, dead code or generated junk.
+- No tracked secrets or unnecessary build artifacts.
+- Clean-clone reproducibility.
+- GitHub Actions configuration.
+
+Check prompts/ for original AI conversations. Clearly identify missing conversations. Do not fabricate, summarize or reconstruct missing conversation history.
+
+## 7. Git restrictions
+
+- Local Git operations and commits only.
+- No GitHub credential access.
+- No remote Git operations.
+- No pushes.
+- No history rewriting.
+- Preserve my primary Git author identity.
+- Retain mandatory assessment AI attribution.
+
+I will manually push the repository.
+
+## 8. Final report
+
+Return one concise consolidated report containing:
+
+- Security vulnerabilities found and fixed.
+- Remaining vulnerabilities or accepted risks.
+- Actual tests passed, failed and skipped.
+- Actual backend and frontend coverage.
+- Concurrency test results.
+- Browser verification results.
+- Dependency audit results and limitations.
+- Secret scanning results.
+- Assessment compliance.
+- New local commits.
+- Final commit SHA.
+- Working tree status.
+- USER ACTION REQUIRED.
+- Exact commands for manual GitHub push.
+- Final verdict: READY TO PUSH or BLOCKED.
+
+Complete the entire local audit, necessary fixes and regression testing without intermediate approval requests unless genuinely blocked.
+
+Prioritize correctness and submission readiness over perfection. Begin immediately.
