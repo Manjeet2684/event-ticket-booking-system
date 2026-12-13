@@ -1,0 +1,53 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env
+.envrc
+.secrets/
+secrets/
+.npmrc
+.aws/
+.docker/
+.m2/
+application-local*.properties
+application-local*.yml
+application-local*.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Build outputs and local dependencies
+target/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+
+# Runtime data and submission archives
+*.log
+logs/
+pgdata/
+postgres-data/
+*.dump
+*.bundle
+
+# Editors and operating systems
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+Desktop.ini
