@@ -1,0 +1,2331 @@
+
+  >_ OpenAI Codex (v0.177.4)
+     ~\Desktop\event-ticket-booking-system
+
+# Files mentioned by the user:
+
+## Event Ticket Booking System Incubyte Assessment.pdf: [REDACTED_HOME]\Downloads\Event Ticket Booking System Incubyte Assessment.pdf
+
+## AGENTS.md: [REDACTED_HOME]\Downloads\AGENTS.md
+
+## ARCHITECTURE.md: [REDACTED_HOME]\Downloads\ARCHITECTURE.md
+
+## DECISIONS.md: [REDACTED_HOME]\Downloads\DECISIONS.md
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+
+You are the implementation agent for my Incubyte Event Ticket Booking System assessment.
+
+I have already completed extensive architecture planning, requirement analysis and design reviews using ChatGPT and Claude. Do not restart the planning process or redesign the application from scratch.
+
+### 1. Establish project context
+
+Read and understand:
+
+- AGENTS.md
+- docs/ARCHITECTURE.md
+- docs/DECISIONS.md
+- The attached Incubyte assessment PDF
+
+Treat these documents as the agreed source of truth. Java/Spring Boot is permitted according to the company's subsequent email.
+
+The development roadmap is finalized:
+
+- Phase 1: Project scaffold, Docker Compose, Flyway, CI, ArchUnit and environment configuration.
+- Phase 2: Authentication, JWT and admin seed.
+- Phase 3: Event management, search and seat management.
+- Phase 4: Booking, cancellation, My Bookings and concurrency tests.
+- Phase 5: User-facing React application.
+- Phase 6: Admin UI, responsive design and frontend tests.
+- Phase 7: Optional idempotency and rate limiting.
+- Phase 8: Documentation, screenshots, test reports, AI history and final submission audit.
+
+### 2. Inspect and prepare my local development environment
+
+I am working on Windows using VS Code.
+
+Use the available terminal to inspect my system. Do not assume any dependency is installed or missing.
+
+Check:
+
+- Java 21 JDK and JAVA_HOME
+- Maven and Maven Wrapper requirements
+- Node.js LTS and npm
+- Git and Git configuration
+- Docker Desktop, Docker Engine and Docker Compose
+- PostgreSQL availability through Docker
+- Available ports and potential service conflicts
+- Environment variables and PATH configuration
+- Internet and package registry connectivity
+
+Verify that the installed versions are compatible with our agreed technology stack.
+
+Reuse compatible existing installations. Do not unnecessarily reinstall, downgrade or remove existing software.
+
+Where prerequisites are missing, install them using appropriate official installation methods wherever your permissions allow. Ask for approval before privileged or system-wide changes.
+
+If something requires manual installation, administrator permissions, a system restart or GUI interaction, provide the exact steps I must perform.
+
+### 3. Prepare the repository
+
+Inspect the current workspace and preserve all existing files.
+
+- Verify the required documentation is correctly placed.
+- Initialize a fresh Git repository if not already initialized.
+- Verify Git author configuration.
+- Prepare appropriate Git exclusions for secrets, dependencies and generated files.
+- Create the prompts/ directory for preserving original AI conversations.
+- Follow the assessment's AI co-authorship requirements.
+- Document the remaining numeric precision decision: total_price should support NUMERIC(14,2) or greater.
+
+Never fabricate commits, test results or development history.
+
+### 4. Preserve architectural decisions
+
+Do not replace our agreed technology stack.
+
+Do not introduce microservices, Redis, Kafka, Kubernetes, payment gateways or unnecessary external services.
+
+Maintain the agreed transactional guarantees, modular architecture, security requirements and TDD workflow.
+
+### 5. Report readiness
+
+At the end, provide:
+
+- Installed tools and their verified versions.
+- Missing prerequisites and installation results.
+- Repository readiness.
+- Remaining blockers.
+- Manual actions required from me.
+- Whether we are ready to begin Phase 1.
+
+Separate anything requiring my manual intervention under a heading called "USER ACTION REQUIRED".
+
+Do not implement application features or begin Phase 1 yet. Complete environment preparation and stop.
+
+I’ll read the agreed documents, inspect the workspace and installed tools, and verify what works from this terminal. I’ll keep changes limited to environment and repository preparation and stop before Phase 1.
+I’ve read all four files. The workspace is empty, and Git found no parent repository. Java 21 and Node 24 LTS are installed. JAVA_HOME is unset, Maven isn’t on PATH, and a local PostgreSQL 16 service is running. I’ll check which port it uses and whether Docker can run a separate database.
+• Opened https://docs.spring.io/spring-boot/system-requirements.html
+■ Conversation interrupted - use /feedback if something went wrong
+
+https://github.com/Manjeet2684/event-ticket-booking-system.git (https://github.com/Manjeet2684/event-ticket-booking-system.git)
+
+Makes sure no ChatGPT Plus or any agent contribution is shown in my repository. Let's say when you are pushing, okay, something in my repository, the link I have given you, okay? But if you do not want to push, then tell me, we will do it manually. If you think you can push, okay, phase by phase when we are doing everything, and if you think you can push it one by one, then do it. But makes sure no agent contribution is shown in my repository. Because my past experience with Cursor is that whenever I ask the Cursor to push it to my repository, the Cursor contribution has always been shown, and that's the most frustrating part for me. I do not want it to happen again.
+
+## Environment preparation complete
+
+Your development environment is ready for Phase 1. I have stopped before creating any application code, scaffolding or commits.
+
+### 1. GitHub and AI attribution
+
+Your GitHub repository (https://github.com/Manjeet2684/event-ticket-booking-system) is connected locally.
+
+| Setting | Status |
+|---|---|
+| Git author | Manjeet2684 |
+| GitHub credentials | Detected for Manjeet2684 |
+| Default branch | main |
+| Remote origin | Configured and reachable |
+| Existing commits | None |
+| Commits or pushes made by me | None |
+
+I can handle phase-by-phase commits and pushes through your Git account, subject to write access being confirmed on the first push.
+
+Regarding your concern about AI contributors: I will keep you as the primary commit author and avoid unnecessary agent branding or ChatGPT Plus references.
+
+However, Incubyte explicitly requires AI co-authorship on AI-assisted commits. Removing that attribution would violate the assessment requirements. GitHub also controls how co-authors appear in its interface. GitHub co-authorship documentation (https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+
+I have made no commits while this remains unresolved.
+
+### 2. Verified development environment
+
+| Tool | Verified version | Status |
+|---|---|---|
+| Oracle JDK | 21.0.4 | Ready |
+| JAVA_HOME | C:\Program Files\Java\jdk-21 | Configured |
+| Apache Maven | 3.9.9 | Configured |
+| Node.js LTS | 24.18.0 | Ready |
+| npm | 11.16.0 | Ready |
+| Git | 2.55.0 | Ready |
+| Docker Desktop | 4.90.0 | Running |
+| Docker Engine | 29.7.2 | Running |
+| Docker Compose | 5.5.1 | Ready |
+| WSL | 2.7.13.0 | Ready |
+| PostgreSQL through Docker | 17.11 | Successfully tested |
+| VS Code | 1.150.0 | Ready |
+
+I reused your existing Maven installation from the Maven Wrapper cache and configured your user PATH. No new software installations or downgrades were necessary.
+
+The project-specific Maven Wrapper will be generated during Phase 1.
+
+### 3. Port availability
+
+| Port | Status | Recommendation |
+|---|---|---|
+| 5432 | Occupied by local PostgreSQL | Preserve |
+| 5433 | Published by existing Docker PostgreSQL | Preserve |
+| 5434 | Available and tested | Project PostgreSQL |
+| 8080 | Available | Spring Boot |
+| 5173 | Available | React/Vite |
+
+I successfully connected to a temporary PostgreSQL container on port 5434 and removed it afterward. Your existing databases were preserved.
+
+### 4. Connectivity
+
+All required connectivity checks passed.
+
+- Maven Central
+- npm registry
+- Docker Hub
+- GitHub
+- Spring Initializr
+- Apache Maven downloads
+
+### 5. Repository preparation
+
+The following structure is ready locally.
+
+event-ticket-booking-system/
+├── .git/
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── DECISIONS.md
+└── prompts/
+    └── .gitkeep
+
+Completed:
+
+- Read the four supplied documents.
+- Initialized a fresh Git repository.
+- Preserved the agreed architecture and TDD workflow.
+- Verified Git exclusions against 24 representative paths.
+- Configured conversation exports to retain their original line endings.
+- Documented and verified NUMERIC(14,2) for booking totals.
+
+### 6. Compatibility finding
+
+Java 21 and Maven 3.9.9 satisfy the current Spring Boot requirements (https://docs.spring.io/spring-boot/system-requirements.html). Node 24 satisfies Vite requirements (https://vite.dev/guide/).
+
+One dependency decision remains. Spring Boot 4.2.0 currently manages JUnit 6.1.3, while our architecture specifies JUnit 5. I have preserved the architecture without silently changing either requirement. Spring Boot managed dependencies (https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html).
+
+## USER ACTION REQUIRED
+
+1. Close and reopen VS Code so new terminals inherit the updated JAVA_HOME and PATH.
+2. Preserve your original ChatGPT and Claude conversations for the mandatory prompts/ submission.
+3. Resolve the AI attribution preference before our first commit. My recommendation is to follow Incubyte's exact co-authorship format while keeping you as the primary author.
+
+No Windows restart, additional installation or database shutdown is required.
+
+———
+
+Final readiness: Environment ready. Repository ready. Phase 1 has not started. No commits, pushes or application code have been created.
+
+The environment preparation is approved. Before starting Phase 1, perform a final independent engineering review of our agreed design.
+
+Read AGENTS.md, docs/ARCHITECTURE.md, docs/DECISIONS.md and the assessment PDF. Do not restart the planning process.
+
+### 1. Git and account access restrictions
+
+- Work exclusively within the local project workspace.
+- Do not access my GitHub account, credentials, authentication tokens, credential manager or SSH private keys.
+- Do not use GitHub CLI authentication, GitHub APIs or account connectors.
+- Do not push, pull, fetch or perform remote repository operations.
+- Local Git operations and commits are permitted.
+- I will manually handle remote Git operations through my terminal.
+- Preserve my Git author configuration.
+- Follow the assessment's mandatory AI co-authorship requirements, but introduce no unnecessary AI branding.
+
+### 2. Code quality expectations
+
+The project must reflect professional, maintainable software engineering.
+
+- No unnecessary AI-generated comments, banners, signatures or promotional references.
+- No redundant documentation, placeholder implementations or unused dependencies.
+- No unnecessary abstractions, interfaces or design patterns.
+- No generic comments explaining obvious code.
+- No duplicated logic, dead code or abandoned experimental files.
+- Use meaningful naming and clean, readable implementations.
+- Follow SOLID, DRY, KISS and YAGNI pragmatically.
+- Preserve only assessment-required AI documentation and attribution.
+- Never fabricate tests, coverage reports or commit history.
+
+### 3. Independent architectural review
+
+Act as a skeptical principal software engineer and evaluate:
+
+- Modular monolith and hexagonal architecture suitability.
+- Technology stack and dependency compatibility.
+- Spring Boot and JUnit version selection.
+- Database schema, constraints, indexes and foreign keys.
+- Transaction isolation, locking, deadlocks and race conditions.
+- Overselling prevention and cancellation consistency.
+- Authentication, authorization and API security.
+- REST API contracts and potential hidden acceptance-test failures.
+- TDD, integration testing and concurrency testing.
+- Frontend architecture and user experience.
+- Maintainability, scalability and interview defensibility.
+- Feasibility within the 20-working-hour development budget.
+- Compliance with every mandatory assessment requirement.
+
+Challenge existing decisions where justified. Do not suggest additional technologies merely to make the architecture appear sophisticated.
+
+For each finding, provide the existing approach, concrete failure scenario, proposed improvement, severity and implementation effort.
+
+Limit findings to the eight most valuable improvements. Approve decisions that are already sound.
+
+### 4. Local environment verification
+
+Reconfirm locally:
+
+- Java 21 and JAVA_HOME.
+- Maven and Maven Wrapper compatibility.
+- Node.js and npm.
+- Docker Engine and Docker Compose.
+- PostgreSQL connectivity.
+- Dependency compatibility.
+- Available ports.
+- Local workspace permissions.
+- Git exclusions and secret protection.
+
+Reuse existing installations. Do not reinstall compatible software or disturb existing services.
+
+Preserve the agreed configuration:
+
+- PostgreSQL: port 5434.
+- Spring Boot: port 8080.
+- React/Vite: port 5173.
+- Booking total: NUMERIC(14,2) or greater.
+
+### 5. Final report
+
+Provide:
+
+- Architecture assessment.
+- Ranked engineering findings.
+- Recommended dependency versions.
+- Mandatory changes before Phase 1.
+- Optional improvements to defer.
+- Local environment readiness.
+- USER ACTION REQUIRED, if any.
+- Final verdict: READY or CHANGES REQUIRED.
+
+Do not modify application code, alter architecture documents, create commits or begin Phase 1 yet. Stop after delivering the review.
+
+# Final independent engineering review
+
+Overall assessment: The architecture is sound, appropriately scoped and defensible in a technical interview.
+
+I would retain the modular monolith, PostgreSQL, explicit SQL, transactional inventory management and React frontend. There is no justification for restarting the design process.
+
+I identified eight worthwhile improvements, including one dependency decision that should be resolved before scaffolding.
+
+| Area | Assessment |
+|---|---|
+| Architectural suitability | Approved |
+| Technology stack | Approved with one version correction |
+| Database design | Approved with additional constraints |
+| Concurrency strategy | Strong |
+| Authentication and authorization | Approved with safeguards |
+| API contracts | Minor clarification required |
+| Testing strategy | Strong |
+| Frontend architecture | Approved |
+| Assessment compliance | On track |
+| 20-hour feasibility | Achievable with disciplined scope |
+| Local environment | Ready |
+
+Final verdict: CHANGES REQUIRED — one dependency decision before Phase 1. No architectural redesign or additional software installation is required.
+
+———
+
+# 1. Architectural decisions approved
+
+These decisions survived the independent review and should remain unchanged.
+
+| Decision | Engineering assessment |
+|---|---|
+| Modular monolith | Appropriate complexity for a single-developer assessment. |
+| Hexagonal architecture | Useful for isolating business rules and testing, provided interfaces remain purposeful. |
+| Java 21 | Suitable for the agreed backend. |
+| PostgreSQL | Excellent fit for relational consistency and transactional concurrency. |
+| JdbcClient | Well suited to conditional updates, explicit locking and predictable SQL. |
+| Flyway | Provides reproducible database evolution. |
+| Event-first locking | Establishes consistent serialization for inventory operations. |
+| Atomic conditional seat updates | Provides an additional safeguard against overselling. |
+| total_seats | Makes inventory consistency independently verifiable. |
+| Historical price snapshots | Protects existing bookings from subsequent price changes. |
+| Conditional cancellation | Prevents returning the same tickets twice. |
+| Selective soft deletion | Preserves booking history without unnecessary complexity. |
+| JWT authentication | Appropriate for the SPA and REST API. |
+| Testcontainers | Appropriate for validating PostgreSQL-specific behavior. |
+| ArchUnit | Useful when limited to meaningful architectural boundaries. |
+| React and TanStack Query | Appropriate separation of server data and interface state. |
+| Optional idempotency and rate limiting | Correctly deferred behind mandatory functionality. |
+
+The strongest aspect of the design is that its architectural choices can be explained through concrete business invariants. That will help considerably during the interview.
+
+———
+
+# 2. Ranked engineering findings
+
+The effort estimates below represent approximate additional implementation effort within the existing roadmap.
+
+## Finding 1 — Resolve the Spring Boot and JUnit version conflict
+
+Severity: High · Effort: 10–15 minutes · Phase 1
+
+Existing approach
+
+The architecture specifies the latest stable Spring Boot alongside JUnit 5.
+
+Failure scenario
+
+The previously verified Spring Boot 4.2.0 dependency management supplies JUnit Jupiter 6.1.3. Explicitly forcing JUnit 5 introduces avoidable dependency alignment risks across the test engine, platform and Spring testing infrastructure.
+
+It also creates a discrepancy between the documented architecture and generated project.
+
+Recommended improvement
+
+Use:
+
+- Java 21
+- Spring Boot 4.2.0
+- JUnit Jupiter 6.1.3, managed by Spring Boot
+- Maven Wrapper 3.9.9
+
+Allow Spring Boot to manage compatible dependency versions wherever possible.
+
+JUnit 6 preserves the Jupiter programming model used by the planned tests. The assessment imposes no JUnit version requirement.
+
+Previously verified official references include Spring Boot system requirements (https://docs.spring.io/spring-boot/system-requirements.html) and managed dependency coordinates (https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html).
+
+Decision: Approve JUnit 6 before Phase 1. Preserve the existing TDD strategy.
+
+———
+
+## Finding 2 — Strengthen database-level integrity constraints
+
+Severity: High · Effort: 25–35 minutes · Phase 1
+
+Existing approach
+
+The schema already includes important constraints for seat availability, ticket prices and positive ticket counts.
+
+Several additional business invariants currently depend entirely on application behavior.
+
+Failure scenario
+
+A future persistence change, faulty migration or direct database operation could create:
+
+- A cancelled booking without a cancellation timestamp.
+- A confirmed booking with a cancellation timestamp.
+- A booking whose total differs from its captured unit price.
+- A booking without a valid event or user.
+- An event exceeding the documented capacity limit.
+
+These records could produce incorrect inventory reports even when normal API validation works.
+
+Recommended improvement
+
+Enforce the following through Flyway migrations.
+
+| Entity | Additional protection |
+|---|---|
+| Users | Required fields, unique normalized email, valid role |
+| Events | Required fields, normalized unique code, total seats between 0 and 100,000 |
+| Events | Ticket price between 0 and 1,000,000 |
+| Bookings | Required user and event foreign keys |
+| Bookings | Tickets between 1 and 100,000 |
+| Bookings | Nonnegative unit and total prices |
+| Bookings | Total price equals unit price multiplied by tickets |
+| Bookings | Valid status and consistent cancellation timestamp |
+| Booking relationships | Restrictive foreign-key deletion behavior |
+
+Use explicit NOT NULL constraints alongside relevant CHECK constraints.
+
+Keep the cross-table inventory invariant inside the transaction and integration tests. A conventional row-level CHECK cannot independently guarantee the aggregate across bookings.
+
+### Numeric precision independently verified
+
+I executed the maximum-value calculation against a disposable PostgreSQL 17.11 instance.
+
+| Value | Result |
+|---|---:|
+| Maximum ticket price | ₹1,000,000.00 |
+| Maximum tickets | 100,000 |
+| Maximum booking total | ₹100,000,000,000.00 |
+| Database representation | NUMERIC(14,2) |
+| PostgreSQL result | Successful |
+
+Decision: Retain NUMERIC(14,2) for booking totals and NUMERIC(12,2) for individual prices.
+
+———
+
+## Finding 3 — Make transaction boundaries and rollback behavior explicit
+
+Severity: High · Effort: 30–45 minutes · Phases 3–4
+
+Existing approach
+
+The design correctly locks the event, checks business conditions, performs an atomic inventory update and stores the booking in one transaction.
+
+The precise transaction ownership and failure handling still need implementation discipline.
+
+Failure scenario
+
+Consider a booking where:
+
+1. Ten seats are available.
+2. Three seats are deducted.
+3. The booking insert fails.
+4. The exception is caught inside the transactional method.
+5. The method returns an error response and the transaction commits.
+
+Seven seats remain despite there being no successful booking.
+
+The equivalent failure during cancellation could create additional inventory.
+
+Recommended improvement
+
+- Put the transaction boundary around the complete application use case.
+- Use PostgreSQL READ COMMITTED isolation.
+- Keep inventory and booking persistence within the same transaction.
+- Preserve event-first locking for all inventory mutations.
+- Avoid independent or nested REQUIRES_NEW transactions.
+- Allow failures to trigger rollback before translating them into API errors.
+- Read the clock after acquiring the event lock.
+- Keep external operations outside the locked transaction.
+
+For cancellation, the initial booking lookup must remain a non-locking lookup. Acquire the event lock before performing the conditional booking update.
+
+Add two explicit integration tests.
+
+| Failure | Expected result |
+|---|---|
+| Booking insert fails after inventory decrement | Original availability restored |
+| Seat restoration fails after cancellation update | Booking remains confirmed |
+
+Decision: Keep the existing locking strategy. Explicitly test its rollback guarantees.
+
+———
+
+## Finding 4 — Close authentication and authorization edge cases
+
+Severity: High · Effort: 35–50 minutes · Phase 2
+
+Existing approach
+
+BCrypt, JWT, environment-based admin seeding, protected endpoints and server-side role checks are appropriate.
+
+Failure scenario
+
+Potential implementation mistakes include:
+
+- A registration request supplying an administrative role.
+- An existing ordinary account being promoted during admin seeding.
+- A weak JWT signing secret being accepted.
+- JWT role claims being mapped incorrectly by Spring Security.
+- Expired or malformed tokens producing inconsistent error responses.
+- Passwords exceeding BCrypt's input limit after UTF-8 encoding.
+
+Recommended improvement
+
+| Area | Required behavior |
+|---|---|
+| Registration | Explicitly assign USER on the server |
+| Admin seed | Create only when absent, fail safely on conflicting identity |
+| JWT signing | Require an adequately random HS256 secret of at least 32 bytes |
+| JWT validation | Validate algorithm, expiration, issuer and intended audience |
+| Identity | Use immutable user UUID as token subject |
+| Authorization | Explicitly map roles to Spring Security authorities |
+| Passwords | Enforce BCrypt limits using UTF-8 byte length |
+| Security errors | Consistent 401 and 403 responses |
+| Secret handling | No credentials in source, logs or error responses |
+
+Use Spring Security's existing resource-server facilities. Avoid implementing a custom JWT authentication framework.
+
+Decision: Preserve the current authentication architecture and make these behaviors acceptance criteria.
+
+———
+
+## Finding 5 — Remove ambiguity from API validation and date handling
+
+Severity: High · Effort: 35–50 minutes · Phases 3–4
+
+Existing approach
+
+The architecture defines most response codes, validation rules and search behavior.
+
+Some boundary cases remain open to inconsistent interpretations.
+
+Failure scenario
+
+- A request containing tickets: 1.0 is accepted through numeric coercion.
+- A missing numeric field becomes zero through primitive defaulting.
+- Adding an exceptionally large seat count causes arithmetic overflow.
+- A date-only search excludes events occurring later on the selected end date.
+- A valid event category such as WORKSHOP is rejected because of an undocumented fixed enumeration.
+- A duplicate event code produces HTTP 500 through an untranslated constraint violation.
+
+Recommended improvement
+
+Finalize these behaviors before writing their respective controller tests.
+
+| Scenario | Recommended result |
+|---|---|
+| Missing, null, fractional or string ticket count | 400 |
+| Zero or negative ticket count | 400 |
+| Ticket count exceeding remaining inventory | 409 |
+| Started event | 409 |
+| Duplicate normalized event code | 409 |
+| Invalid UUID or malformed JSON | 400 |
+| Missing event or booking | 404 |
+| Duplicate cancellation | 409 |
+| Cancellation by another authenticated user | 403 |
+| Invalid numeric or date range | 400 |
+| Seat addition exceeding the capacity limit | 400 |
+
+Two decisions deserve particular attention.
+
+Categories. The assessment provides examples without mandating a closed enumeration. I recommend accepting normalized, bounded category strings. The existing fixed enumeration unnecessarily restricts legitimate event categories.
+
+Date ranges. Define whether search parameters accept calendar dates or offset timestamps. For calendar dates, interpret the selected end date through an exclusive next-day boundary in the documented timezone.
+
+I also independently verified that PostgreSQL rounds timestamps beyond microsecond precision. Normalize application timestamps to a consistent precision when testing exact start boundaries.
+
+Decision: Preserve the endpoints and error format. Clarify these few contract details before implementation.
+
+———
+
+## Finding 6 — Make concurrency tests deterministic and meaningful
+
+Severity: High · Effort: 45–60 minutes · Phase 4
+
+Existing approach
+
+The planned concurrency suite includes 100 competing bookings for ten seats, duplicate cancellations and booking/delete races.
+
+This is already a strong test strategy.
+
+Failure scenario
+
+A test creates 100 tasks that execute largely sequentially because of connection-pool limits or thread scheduling.
+
+The test passes without exercising the intended race condition.
+
+Another test counts successful responses but overlooks unexpected HTTP 500 errors among the failures.
+
+Recommended improvement
+
+- Use real PostgreSQL through Testcontainers.
+- Synchronize competing operations through appropriate concurrency primitives.
+- Execute independent transactions.
+- Avoid placing the entire concurrency test inside a shared test transaction.
+- Use bounded timeouts.
+- Capture every outcome, including unexpected exceptions.
+- Verify persisted database state through a fresh transaction.
+- Avoid coordinating race conditions using arbitrary sleep durations.
+
+The principal overselling test should verify all of the following.
+
+| Assertion | Expected |
+|---|---:|
+| Starting inventory | 10 |
+| Concurrent booking attempts | 100 |
+| Successful bookings | 10 |
+| Expected insufficient-seat failures | 90 |
+| Unexpected failures | 0 |
+| Final available seats | 0 |
+| Confirmed ticket sum | 10 |
+| Inventory invariant | Satisfied |
+
+Also include the rollback tests from Finding 3 and retain the existing lock-wait-across-start-time test.
+
+These are proposed acceptance criteria. No application tests have been written or executed.
+
+Decision: Retain the concurrency suite and strengthen its synchronization and assertions.
+
+———
+
+## Finding 7 — Prevent stale frontend state and cross-user data exposure
+
+Severity: Medium · Effort: 25–40 minutes · Phases 5–6
+
+Existing approach
+
+TanStack Query manages server state. JWTs are stored in sessionStorage, and event filters remain in the URL.
+
+Failure scenario
+
+User A signs out after viewing bookings. User B subsequently signs in through the same browser tab.
+
+A shared query cache briefly displays User A's bookings.
+
+Other realistic issues include:
+
+- A successful booking leaving outdated seat availability.
+- Cancellation leaving the booking history unchanged.
+- A booking button remaining enabled after an event starts.
+- An unsuccessful booking retry creating another booking when idempotency is deferred.
+
+Recommended improvement
+
+- Scope private query keys to authenticated identity.
+- Clear private cached data on logout and authentication expiry.
+- Invalidate affected event results and booking history after mutations.
+- Disable submission while an operation is pending.
+- Disable automatic retries for non-idempotent booking mutations.
+- Recalculate time-sensitive button availability.
+- Reconcile displayed availability after an inventory conflict.
+- Calculate displayed totals using integer minor units to avoid floating-point artifacts.
+
+Keep server-side validation authoritative.
+
+Decision: Retain React, TanStack Query and the current authentication storage decision. No additional state-management library is necessary.
+
+———
+
+## Finding 8 — Protect the 20-hour budget from architectural overhead
+
+Severity: Medium · Effort: Minimal · All phases
+
+Existing approach
+
+The project includes a modular hexagonal backend, CI, ArchUnit, Flyway, Testcontainers, frontend tests, OpenAPI, optional resilience features and extensive submission documentation.
+
+Failure scenario
+
+The backend becomes exceptionally polished while the frontend, screenshots, test report or mandatory AI history remain unfinished.
+
+An incomplete submission carries greater assessment risk than omitting optional enhancements.
+
+Recommended improvement
+
+Keep the architecture pragmatic.
+
+- Introduce interfaces only at meaningful boundaries.
+- Avoid generic base repositories and controllers.
+- Avoid unnecessary factories, builders and mapping frameworks.
+- Keep ArchUnit focused on dependency direction and domain isolation.
+- Use Java records where suitable.
+- Avoid separate DTOs for every internal method.
+- Introduce dependencies only when their corresponding functionality is implemented.
+- Collect submission evidence continuously.
+
+### Recommended effort allocation
+
+| Phase | Budget |
+|---|---:|
+| 1. Scaffold, database, CI and architecture checks | 2 hours |
+| 2. Authentication and admin seed | 2.5 hours |
+| 3. Event management and search | 3 hours |
+| 4. Booking, cancellation and concurrency | 4 hours |
+| 5. User-facing React application | 3 hours |
+| 6. Admin UI, responsive design and tests | 2.5 hours |
+| 7. Optional enhancements | 0 hours reserved |
+| 8. Documentation and submission audit | 2 hours |
+| Contingency | 1 hour |
+| Total | 20 hours |
+
+This is an aggressive estimate. Achievability depends on keeping the implementation focused and maintaining the agreed scope.
+
+Decision: Preserve the roadmap. Implement Phase 7 only if mandatory deliverables are demonstrably complete.
+
+———
+
+# 3. Recommended dependency versions
+
+The following recommendations use the previously verified official version information and the installations reconfirmed during this review.
+
+No external dependency registry or account was accessed during this review.
+
+## Backend
+
+| Component | Recommendation | Version management |
+|---|---|---|
+| Java | 21 | Existing JDK |
+| Spring Boot | 4.2.0 | Explicit parent version |
+| Maven Wrapper | 3.9.9 | Explicit wrapper version |
+| JUnit Jupiter | 6.1.3 | Spring Boot managed |
+| Spring Security | Boot-compatible version | Spring Boot managed |
+| Spring JDBC | Boot-compatible version | Spring Boot managed |
+| PostgreSQL | 17.11 | Verified Docker image |
+| PostgreSQL JDBC | Boot-compatible version | Spring Boot managed |
+| Flyway | Boot-compatible version | Spring Boot managed |
+| Testcontainers | Boot-compatible version | Spring Boot managed |
+| ArchUnit | Compatible stable release | Verify during Phase 1 |
+| JaCoCo | Java 21-compatible stable release | Verify during Phase 1 |
+| OpenAPI UI | Spring Boot 4-compatible release | Verify before introduction |
+
+Include Flyway's PostgreSQL database support when configuring migrations.
+
+Do not independently override Spring Framework, Security, Jackson or JUnit transitive dependencies without a demonstrated compatibility reason.
+
+## Frontend
+
+| Component | Recommended baseline |
+|---|---|
+| Node.js | 24.18.0 LTS |
+| npm | 11.16.0 |
+| React | 19.x |
+| TypeScript | Compatible stable release |
+| Vite | 8.4.2 |
+| Tailwind CSS | 4.x |
+| React Router | 7.x |
+| TanStack Query | 5.x |
+| Vitest | Compatible stable release |
+| React Testing Library | 16.x |
+
+Exact frontend package compatibility should be verified when the frontend is scaffolded and recorded through package-lock.json.
+
+No build manifests exist yet, so a complete resolved dependency graph cannot currently be verified.
+
+———
+
+# 4. Database and concurrency assessment
+
+## Isolation level
+
+Approved: PostgreSQL READ COMMITTED.
+
+I independently queried the temporary PostgreSQL instance and confirmed its configured transaction isolation level.
+
+The existing explicit locking strategy makes stronger default isolation unnecessary for the planned workflows, provided all inventory-changing paths follow the same locking rules.
+
+## Locking order
+
+| Operation | Approved sequence |
+|---|---|
+| Book | Lock event → read clock → conditional decrement → insert booking |
+| Cancel | Read ownership → lock event → read clock → conditional cancellation → restore seats |
+| Update event | Lock event → read clock → validate → update details |
+| Add seats | Lock event → validate capacity → increment both counters |
+| Delete event | Lock event → inspect inventory → inspect booking history → delete appropriately |
+
+A consistent lock order substantially reduces deadlock risk. Keep transactions short and avoid locking a booking before its event.
+
+## Index assessment
+
+| Index | Decision |
+|---|---|
+| Unique normalized user email | Required |
+| Unique normalized event code | Required |
+| Event start timestamp | Approved |
+| Booking user and descending booking time | Approved |
+| Booking event ID | Approved |
+| User and idempotency key | Defer until Phase 7 |
+| Additional category and venue indexes | Defer pending evidence |
+| Specialized text-search indexes | Unnecessary for the assessment |
+
+Do not create the idempotency column or its index prematurely if Phase 7 remains optional.
+
+———
+
+# 5. Mandatory assessment compliance audit
+
+I reviewed the complete four-page assessment text previously extracted from the supplied PDF. The PDF itself remains outside the workspace, so I used that existing extraction in accordance with your local workspace restriction.
+
+| Mandatory requirement | Design coverage |
+|---|---|
+| Registration and login | Covered |
+| Token-based authentication | Covered |
+| Persistent database | Covered |
+| Admin-only event creation | Covered |
+| Upcoming event listing | Covered |
+| Search by all specified criteria | Covered |
+| Admin event updates and deletion | Covered |
+| Ticket booking | Covered |
+| Admin seat addition | Covered |
+| My Bookings | Covered |
+| Owner-only cancellation | Covered |
+| Unique event codes | Covered |
+| Whole positive ticket quantities | Covered |
+| Prevention of overselling | Covered |
+| Prevention of past-event bookings | Covered |
+| Historical booking totals | Covered |
+| Cancellation restores seats | Covered |
+| Prevention of duplicate cancellation | Covered |
+| React SPA | Covered |
+| HTML5, CSS3 and Tailwind | Covered |
+| Disabled sold-out and started-event actions | Covered |
+| Responsive admin and user interfaces | Covered |
+| TDD and meaningful test coverage | Planned |
+| Red-Green-Refactor Git history | Planned |
+| Fresh repository | Verified locally |
+| AI co-authorship | Agreed |
+| Complete original AI conversations | Pending collection |
+| README and setup instructions | Phase 8 |
+| My AI Usage section | Phase 8 |
+| Screenshots | Phase 8 |
+| Actual test report | Phase 8 |
+| Public repository or Git bundle | User-managed submission |
+
+### Java authorization
+
+The PDF originally lists other backend languages. Your subsequent company email authorizes Java and Spring Boot.
+
+Continue with Java 21. Retain the email as supporting evidence and include the agreed explanation in the eventual README.
+
+### AI attribution
+
+The agreed workflow satisfies the assessment when applied consistently.
+
+Every AI-assisted commit will use the required two empty lines followed by the applicable co-author trailer.
+
+For example, a commit assisted solely by Codex would contain:
+
+Co-authored-by: Codex <AI@users.noreply.github.com>
+
+No promotional banners, unnecessary signatures or unrelated AI references are needed.
+
+———
+
+# 6. Independent local environment verification
+
+## Installed tools
+
+| Component | Reconfirmed result | Status |
+|---|---|---|
+| Java | 21.0.4 | PASS |
+| Java compiler | 21.0.4 | PASS |
+| JDK archive tool | 21.0.4 | PASS |
+| JAVA_HOME | C:\Program Files\Java\jdk-21 | PASS |
+| Apache Maven | 3.9.9 | PASS |
+| Node.js | 24.18.0 LTS | PASS |
+| npm | 11.16.0 | PASS |
+| Git | 2.55.0.windows.3 | PASS |
+| Docker Engine | 29.7.2, Linux/amd64 | PASS |
+| Docker Compose | 5.5.1 | PASS |
+| PostgreSQL | 17.11 | PASS |
+| PostgreSQL isolation | Read committed | PASS |
+| Project Maven Wrapper | Scheduled for Phase 1 | Expected |
+
+Your JDK is compatible, although its patch release is relatively old. A future JDK 21 maintenance update is advisable. I did not change the installation.
+
+Maven currently relies on an existing cached Maven distribution. The committed project-specific wrapper should become the reproducible build entry point during Phase 1.
+
+## PostgreSQL connectivity
+
+I independently performed the following checks using the existing local Docker image.
+
+| Check | Result |
+|---|---|
+| Cached PostgreSQL image available | PASS |
+| Disposable container startup | PASS |
+| Connection from Windows to port 5434 | PASS |
+| SQL execution | PASS |
+| Transaction isolation verification | PASS |
+| Maximum booking total representation | PASS |
+| Timestamp precision behavior | PASS |
+| Temporary container cleanup | PASS |
+
+The verification used temporary storage and did not access existing database credentials or modify existing databases.
+
+## Port verification
+
+| Service | Port | Current result |
+|---|---:|---|
+| Existing local PostgreSQL | 5432 | Occupied |
+| Existing alternative database port | 5433 | Bind succeeded during this review |
+| Project PostgreSQL | 5434 | Available and connectivity tested |
+| Spring Boot | 8080 | Available |
+| React/Vite | 5173 | Available |
+
+Keep the agreed ports unchanged.
+
+## Workspace and Git verification
+
+| Check | Result |
+|---|---|
+| Local workspace access | PASS |
+| User directory permissions | Full control |
+| Local Git directory permissions | Full control |
+| Git branch | main |
+| Existing commits | Zero |
+| Ignored path checks | 19 passed |
+| Trackable path checks | 12 passed |
+| Maven Wrapper exclusions | Correct |
+| Conversation line-ending preservation | Correct |
+| Basic secret-pattern check | No matches |
+
+Git exclusions correctly cover the checked environment files, certificates, private-key extensions, dependencies, generated outputs and local configuration files. The basic content check is a useful precaution, though it cannot guarantee that future files contain no secrets.
+
+### Current workspace
+
+event-ticket-booking-system/
+├── .git/
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── DECISIONS.md
+└── prompts/
+    └── .gitkeep
+
+———
+
+# 7. Mandatory changes before Phase 1
+
+Only one design correction needs approval before scaffolding.
+
+| Priority | Decision |
+|---|---|
+| Mandatory | Replace the explicit JUnit 5 requirement with Spring Boot-managed JUnit Jupiter 6.1.3 |
+
+The following safeguards belong within their existing implementation phases.
+
+- Database constraints and restrictive foreign keys during Phase 1.
+- Authentication safeguards during Phase 2.
+- API validation and date semantics during Phase 3.
+- Rollback guarantees and deterministic concurrency testing during Phase 4.
+- Frontend cache isolation during Phases 5–6.
+
+These changes require no additional infrastructure.
+
+———
+
+# 8. Optional improvements to defer
+
+I would explicitly defer all of the following.
+
+| Improvement | Decision |
+|---|---|
+| Idempotency keys | Optional Phase 7 |
+| Rate limiting | Optional Phase 7 |
+| Public deployment | Only after submission requirements are complete |
+| Additional database indexes | Wait for measured performance issues |
+| Pagination | Outside mandatory scope |
+| Refresh tokens | Outside mandatory scope |
+| Advanced observability | Outside mandatory scope |
+| Extensive UI animations | Defer |
+| Generic architectural frameworks | Omit |
+| Distributed locks | Omit |
+| Redis, Kafka and microservices | Omit |
+| Kubernetes | Omit |
+| Payment integrations | Omit |
+
+The project already contains sufficient engineering depth to demonstrate transactional correctness, maintainability, security and testing competence.
+
+———
+
+# 9. USER ACTION REQUIRED
+
+Approve one dependency correction before Phase 1.
+
+> Retain Java 21 and Spring Boot 4.2.0. Replace the explicit JUnit 5 requirement with Spring Boot-managed JUnit Jupiter 6.1.3.
+
+No installation, administrator intervention, Windows restart or additional environment configuration is required.
+
+Continue preserving the original AI conversations for submission.
+
+———
+
+# 10. Final verdict
+
+## CHANGES REQUIRED
+
+| Readiness criterion | Verdict |
+|---|---|
+| Architecture | Approved |
+| Local environment | Ready |
+| Database and concurrency approach | Approved |
+| Repository preparation | Ready |
+| Mandatory requirements coverage | Approved at design level |
+| Dependency alignment | One decision pending |
+| Development budget | Feasible with strict scope |
+| Phase 1 | Awaiting dependency approval |
+
+After approving the JUnit correction, my recommendation is to proceed directly to Phase 1. Further architecture planning is unnecessary.
+
+### Review boundary confirmation
+
+- No application code created.
+- No architecture documents modified.
+- No files added to the repository.
+- No commits created.
+- No Git author settings changed.
+- No GitHub account or credential access.
+- No remote Git operations.
+- No software installed or upgraded.
+- No existing services stopped or reconfigured.
+- No application test results or coverage figures fabricated.
+- Phase 1 has not started.
+
+The final engineering review is approved. Accept all eight findings and incorporate them into their respective implementation phases.
+
+Approve Spring Boot 4.2.0 with its managed JUnit 6 dependencies. Update ARCHITECTURE.md and DECISIONS.md to reflect the accepted findings, including flexible event categories, explicit transaction boundaries, stronger database constraints, authentication safeguards, deterministic concurrency tests and frontend cache isolation.
+
+Freeze the architecture. No further planning or redesign is required.
+
+Implement Phase 1 only:
+
+- Scaffold the Java 21 Spring Boot backend with Maven Wrapper 3.9.9 and the agreed modular architecture.
+- Scaffold React, TypeScript, Vite and Tailwind with a committed package-lock.json.
+- Configure PostgreSQL 17.11, Docker Compose and Flyway migrations.
+- Implement the agreed database constraints, indexes, restrictive foreign keys and NUMERIC(14,2) booking totals.
+- Defer idempotency columns and indexes until optional Phase 7.
+- Configure .env.example, local environment handling and secret exclusions.
+- Configure JUnit, Testcontainers, JaCoCo, minimal meaningful ArchUnit rules and frontend testing infrastructure.
+- Add a health endpoint, basic setup instructions and GitHub Actions CI configuration.
+- Verify actual dependency resolution, database migrations, application startup and frontend build.
+
+Preserve ports 5434, 8080 and 5173. Do not disturb existing services.
+
+Follow genuine Red-Green-Refactor for testable functionality. Do not fabricate failing tests merely to create artificial TDD history.
+
+Keep the codebase clean, concise and professional. No unnecessary AI branding, generic comments, unused abstractions, placeholder business logic or documentation dumps.
+
+Local Git commits are permitted. Follow mandatory assessment co-authorship rules while retaining my primary author identity. Do not access GitHub credentials or perform any remote Git operations. I will push manually.
+
+Do not implement authentication, event management or booking functionality yet.
+
+At completion, report:
+
+- Files created or modified.
+- Resolved dependency versions.
+- Tests executed and actual results.
+- Database migration and startup results.
+- Local Git commits.
+- Remaining issues.
+- USER ACTION REQUIRED, if any.
+
+Stop after Phase 1.
+
+# Phase 1 — Complete ✅
+
+All requested Phase 1 functionality has been implemented, tested and committed locally.
+
+The architecture is frozen. All eight engineering findings have been incorporated into the architecture and decision documents.
+
+| Deliverable | Status |
+|---|---|
+| Spring Boot backend scaffold | PASS |
+| Maven Wrapper | PASS |
+| Modular architecture | PASS |
+| React, TypeScript, Vite and Tailwind | PASS |
+| Committed package-lock.json | PASS |
+| PostgreSQL and Docker Compose | PASS |
+| Flyway migration | PASS |
+| Database integrity constraints | PASS |
+| Environment configuration | PASS |
+| Testcontainers | PASS |
+| ArchUnit | PASS |
+| JaCoCo | PASS |
+| Frontend testing infrastructure | PASS |
+| Health endpoint | PASS |
+| Backend startup | PASS |
+| Frontend production build | PASS |
+| Browser verification | PASS |
+| GitHub Actions configuration | Created |
+| Local Git history | Verified |
+
+## 1. Files created and modified
+
+The repository now contains 33 tracked files.
+
+event-ticket-booking-system/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── backend/
+│   ├── .mvn/wrapper/
+│   │   └── maven-wrapper.properties
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   ├── pom.xml
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/incubyte/ticketing/
+│       │   │   ├── TicketingApplication.java
+│       │   │   ├── identity/package-info.java
+│       │   │   ├── event/package-info.java
+│       │   │   └── booking/package-info.java
+│       │   └── resources/
+│       │       ├── application.properties
+│       │       └── db/migration/
+│       │           └── V1__create_ticketing_schema.sql
+│       └── test/java/com/incubyte/ticketing/
+│           ├── ArchitectureTest.java
+│           ├── DatabaseSchemaTest.java
+│           ├── HealthTest.java
+│           └── PostgresTestConfiguration.java
+├── frontend/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── App.test.tsx
+│   │   ├── main.tsx
+│   │   └── styles.css
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── DECISIONS.md
+├── prompts/
+│   └── .gitkeep
+├── .env.example
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── compose.yaml
+└── README.md
+
+A local .env was generated with a random database password and verified as excluded from Git.
+
+### Architecture preservation
+
+Both ARCHITECTURE.md (docs/ARCHITECTURE.md) and DECISIONS.md (docs/DECISIONS.md) now reflect:
+
+- Spring Boot 4.2.0 and managed JUnit 6.
+- Stronger database constraints.
+- Explicit transaction boundaries.
+- Authentication safeguards.
+- Flexible event categories.
+- Deterministic concurrency testing.
+- Frontend cache isolation.
+- The 20-hour scope discipline.
+
+The module boundaries are established. Domain classes, application services and persistence adapters will be introduced alongside their respective functionality.
+
+## 2. Actual resolved dependency versions
+
+### Backend
+
+| Dependency | Resolved version |
+|---|---|
+| Java | 21.0.4 |
+| Spring Boot | 4.2.0 |
+| Maven | 3.9.9 |
+| Maven Wrapper plugin | 3.3.4 |
+| JUnit Jupiter | 6.1.3 |
+| Testcontainers | 2.0.5 |
+| PostgreSQL | 17.11 |
+| PostgreSQL JDBC | 42.7.14 |
+| Flyway | 12.11.0 |
+| ArchUnit | 1.5.1 |
+| JaCoCo | 0.8.16 |
+| Jackson Databind | 3.1.8 |
+| Maven Surefire | 3.6.1 |
+
+### Frontend
+
+| Dependency | Resolved version |
+|---|---|
+| Node.js | 24.18.0 |
+| npm | 11.16.0 |
+| React | 19.3.1 |
+| React DOM | 19.3.1 |
+| TypeScript | 6.0.3 |
+| Vite | 8.4.2 |
+| Tailwind CSS | 4.3.5 |
+| Vite React plugin | 6.3.1 |
+| Vitest | 4.1.12 |
+| React Testing Library | 16.3.3 |
+| jsdom | 31.2.0 |
+
+Dependency resolution and a clean npm ci installation succeeded.
+
+## 3. Test results
+
+### Backend
+
+Executed through the Maven Wrapper using real PostgreSQL Testcontainers.
+
+| Test suite | Passed | Failed | Skipped |
+|---|---:|---:|---:|
+| ArchitectureTest | 1 | 0 | 0 |
+| DatabaseSchemaTest | 25 | 0 | 0 |
+| HealthTest | 1 | 0 | 0 |
+| Total | 27 | 0 | 0 |
+
+Actual Maven result:
+
+Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+### Frontend
+
+| Check | Result |
+|---|---|
+| Service availability response | PASS |
+| Unhealthy API response | PASS |
+| HTTP error handling | PASS |
+| Unreachable backend handling | PASS |
+| TypeScript compilation | PASS |
+| Production build | PASS |
+
+Test Files  1 passed (1)
+Tests       4 passed (4)
+
+### Combined result
+
+31 tests passed, 0 failures, 0 skipped.
+
+### Coverage
+
+JaCoCo successfully generated its HTML report.
+
+- JaCoCo report (backend/target/site/jacoco/index.html)
+- Surefire test results (backend/target/surefire-reports/)
+
+The current report covers four executable lines in the application bootstrap class. This is too early to draw meaningful conclusions about business-logic coverage.
+
+## 4. Genuine TDD evidence
+
+The following failures were observed before implementing their corresponding behavior.
+
+| Test | Initial failure | Final result |
+|---|---|---|
+| Database schema | Required tables did not exist | PASS |
+| Health endpoint | HTTP 404 instead of 200 | PASS |
+| Frontend health status | Accessible status element missing | PASS |
+
+The failing tests were committed before their implementations.
+
+Two additional engineering issues were discovered during verification.
+
+### Windows timezone incompatibility
+
+PostgreSQL rejected the JVM-provided Asia/Calcutta timezone alias during connection initialization.
+
+The application now initializes its JVM timezone to UTC before Spring starts. Your Windows timezone remains unchanged.
+
+### Actuator response contract
+
+The initial health response included additional liveness and readiness metadata. The unused probe groups were disabled to satisfy the agreed minimal response.
+
+Both issues were corrected and successfully retested.
+
+## 5. Database migration verification
+
+Flyway V1 was successfully applied to PostgreSQL 17.11.
+
+| Database object | Result |
+|---|---|
+| users | Created |
+| events | Created |
+| bookings | Created |
+| flyway_schema_history | Created |
+| Migration version | 1 |
+| Migration success | True |
+| Expected application indexes | 8 verified |
+| Idempotency column | Absent as required |
+
+### Integrity protections implemented
+
+- Required fields and restrictive foreign keys.
+- Unique normalized email addresses.
+- Valid user roles.
+- Unique normalized event codes.
+- Flexible event categories.
+- Ticket price and capacity limits.
+- Nonnegative inventory bounded by total capacity.
+- Positive ticket quantities.
+- Exact booking total arithmetic.
+- Consistent booking status and cancellation timestamps.
+
+### Monetary precision
+
+| Column | PostgreSQL type |
+|---|---|
+| ticket_price | NUMERIC(12,2) |
+| unit_price | NUMERIC(12,2) |
+| total_price | NUMERIC(14,2) |
+
+The maximum permitted booking total of ₹100,000,000,000.00 was successfully stored and retrieved during integration testing.
+
+Repeated application startup also succeeded. Flyway correctly recognized the existing migration without reapplying it.
+
+## 6. Application startup and browser verification
+
+The complete local stack was started and verified together.
+
+| Service | Address | Result |
+|---|---|---|
+| PostgreSQL | 127.0.0.1:5434 | Connected |
+| Spring Boot | localhost:8080 | Started |
+| React/Vite | localhost:5173 | Started |
+| Backend health | /api/health | HTTP 200 |
+| Vite API proxy | /api/health | HTTP 200 |
+| Chrome rendering | Frontend service status | Verified |
+
+Actual health response:
+
+{
+  "status": "UP"
+}
+
+Headless Chrome confirmed that the React application successfully rendered the live backend availability status.
+
+The frontend remains a minimal Phase 1 scaffold. User-facing application screens belong to Phases 5 and 6.
+
+All project processes started during verification were stopped afterward. The PostgreSQL volume was retained.
+
+Ports 5434, 8080 and 5173 are currently free.
+
+## 7. Local Git commits
+
+Nine local commits were created.
+
+| Commit | Description |
+|---|---|
+| 5f1bb12 | Freeze the reviewed architecture and assessment evidence setup |
+| 1898f31 | Establish Java module boundaries and PostgreSQL test infrastructure |
+| 917385c | Configure React, Tailwind and the locked frontend toolchain |
+| 4f1546a | Resolve the JVM timezone incompatibility |
+| 7bce6d1 | RED — Database integrity and HTTP health tests |
+| 7a05ba1 | RED — Frontend health-status tests |
+| 8228310 | GREEN — Accessible frontend service status |
+| 97ac82d | GREEN — Flyway schema and backend health endpoint |
+| 44b654b | Configure CI and document local setup |
+
+### Git verification
+
+| Check | Result |
+|---|---|
+| Branch | main |
+| Primary author | Manjeet2684 |
+| Working tree | Clean |
+| Mandatory AI trailers | Verified on all nine commits |
+| Maven Wrapper executable permission | Verified |
+| Secrets excluded | Verified |
+| Generated dependencies excluded | Verified |
+| GitHub credentials accessed | No |
+| Remote Git operations | None |
+| Push performed | No |
+
+Your existing Git author configuration has been preserved.
+
+## 8. CI configuration
+
+Created .github/workflows/ci.yml with independent backend and frontend jobs.
+
+Backend job
+
+- Java 21 setup.
+- Maven dependency caching.
+- Docker Compose configuration validation.
+- Maven Wrapper verification.
+- PostgreSQL integration tests.
+- JaCoCo report generation.
+
+Frontend job
+
+- Node.js 24 setup.
+- npm caching.
+- Reproducible dependency installation.
+- Vitest execution.
+- TypeScript compilation and production build.
+
+The workflow YAML was parsed successfully, and its principal build commands passed locally. GitHub-hosted execution remains unverified because remote operations are reserved for you.
+
+## 9. Run the application locally
+
+Your .env already exists.
+
+From the repository root, open the first VS Code terminal.
+
+docker compose up -d --wait
+cd backend
+.\mvnw.cmd spring-boot:run
+
+Open a second terminal from the repository root.
+
+cd frontend
+npm run dev
+
+Then visit:
+
+- Frontend (http://localhost:5173)
+- Backend health (http://localhost:8080/api/health)
+
+Detailed setup and verification instructions are available in README.md.
+
+## 10. Remaining issues
+
+There are no known blocking Phase 1 defects.
+
+The following remain intentionally outstanding.
+
+- GitHub-hosted CI execution.
+- Collection of original AI conversations.
+- Business-logic coverage and concurrency testing in subsequent phases.
+- Final submission documentation and evidence in Phase 8.
+
+## USER ACTION REQUIRED
+
+No corrective environment action is required.
+
+When you are ready to publish the nine local commits, run the following yourself from the repository root.
+
+git push -u origin main
+
+Afterward, check the GitHub Actions results.
+
+———
+
+# Final verdict — PHASE 1 COMPLETE ✅
+
+| Phase | Status |
+|---|---|
+| Environment preparation | Complete |
+| Independent engineering review | Complete |
+| Architecture freeze | Complete |
+| Phase 1 — Project foundation | Complete |
+| Phase 2 — Authentication, JWT and admin seed | Ready to begin |
+| Phases 3–8 | Pending |
+
+31 tests passing. Nine local commits. Clean working tree. No remote operations.
+
+No authentication, event-management or booking functionality has been implemented.
+
+I have stopped at the Phase 1 boundary.
+
+Phase 1 is approved. Follow AGENTS.md, docs/ARCHITECTURE.md and docs/DECISIONS.md. Implement Phase 2 only.
+
+Implement the identity module using our agreed pragmatic hexagonal architecture:
+
+- POST /api/auth/register
+- POST /api/auth/login
+- User persistence through JdbcClient.
+- UUID-based user identity and normalized unique email.
+- BCrypt password hashing with UTF-8 byte-length validation.
+- Server-assigned USER role; prevent privilege escalation through registration.
+- Environment-based, idempotent admin seeding. Never silently promote an existing ordinary user.
+- HS256 JWT issuance and validation using Spring Security's standard resource-server facilities.
+- One-hour token lifetime, immutable UUID subject, issuer, audience and explicit role mapping.
+- Require a securely generated signing secret of at least 32 bytes.
+- Stateless security configuration, appropriate CORS, consistent RFC 9457 errors and public authentication/health endpoints.
+- Protect all other application endpoints according to the agreed authorization model.
+
+Use the existing Flyway schema. If changes are genuinely required, introduce a new migration rather than modifying the applied V1 migration.
+
+Generate the JWT secret securely into the existing Git-ignored local .env without displaying its value. Preserve existing database credentials. Update .env.example with safe placeholders. Provide a secure local method for me to configure admin credentials without sharing them in chat.
+
+Follow genuine Red-Green-Refactor and test:
+
+- Successful registration and login.
+- Duplicate and case-insensitive email registration, including concurrent duplicates.
+- Invalid input and password boundaries.
+- Incorrect credentials.
+- Password hashing and absence of sensitive fields in responses.
+- Registration privilege escalation.
+- Valid, expired, malformed and incorrectly signed JWTs.
+- Incorrect issuer and audience.
+- USER and ADMIN authorization.
+- Admin seed idempotency and conflicting identities.
+- Consistent 401 and 403 responses.
+
+Use real PostgreSQL integration tests where appropriate. Run the complete existing regression suite and verify actual authentication behavior against the running backend.
+
+Keep the implementation concise and professional. Do not introduce unnecessary abstractions, custom JWT frameworks, AI branding or redundant documentation.
+
+Local commits only. Preserve my Git author identity and mandatory assessment co-authorship rules. Do not access GitHub credentials or perform remote operations.
+
+Do not implement event APIs, booking logic, frontend authentication screens or optional rate limiting yet.
+
+Report implementation details, actual test results, coverage, local commits, security decisions and remaining issues. Clearly separate USER ACTION REQUIRED without revealing secrets.
+
+Stop after Phase 2.
+
+# Phase 2 — Complete ✅
+
+Authentication, JWT security, user persistence and administrator seeding have been implemented and verified.
+
+| Verification | Result |
+|---|---|
+| Backend tests | 54 passed |
+| Frontend regression tests | 4 passed |
+| Total tests | 58 passed |
+| Test failures | 0 |
+| Skipped tests | 0 |
+| Backend line coverage | 97.84% |
+| Backend branch coverage | 95.00% |
+| Application startup | PASS |
+| Live authentication verification | PASS |
+| Local commits | 7 |
+| Git working tree | Clean |
+
+## 1. Implementation
+
+### Authentication endpoints
+
+| Endpoint | Behavior | Response |
+|---|---|---|
+| POST /api/auth/register | Register an ordinary user | 201 |
+| POST /api/auth/login | Authenticate and issue JWT | 200 |
+| GET /api/health | Public health check | 200 |
+
+Registration returns the user's UUID, name, normalized email and role. Login returns the token, expiration timestamp and role.
+
+Passwords and password hashes are excluded from responses.
+
+### Identity module
+
+The implementation follows the agreed modular architecture.
+
+identity/
+├── domain/
+│   └── User.java
+├── application/
+│   ├── IdentityService.java
+│   ├── Registration.java
+│   ├── TokenIssuer.java
+│   └── UserStore.java
+└── adapter/
+    ├── in/
+    │   ├── bootstrap/
+    │   │   └── AdminSeeder.java
+    │   └── web/
+    │       └── AuthController.java
+    └── out/
+        ├── persistence/
+        │   └── JdbcUserStore.java
+        └── security/
+            └── JwtConfiguration.java
+
+shared/
+├── errors/
+│   ├── JsonConfiguration.java
+│   └── Problems.java
+└── security/
+    └── SecurityConfiguration.java
+
+The implementation uses JdbcClient, Spring Security's existing password encoder and standard OAuth2 resource-server facilities.
+
+The existing Flyway V1 migration remains unchanged. No additional migration was necessary.
+
+## 2. Security decisions
+
+| Requirement | Implementation |
+|---|---|
+| User identity | Immutable UUID |
+| Email normalization | Trimmed and lowercased |
+| Duplicate registration | Atomic PostgreSQL conflict handling |
+| Password storage | BCrypt |
+| Password validation | 8–72 UTF-8 bytes |
+| Registration role | Server-assigned USER |
+| Privilege escalation | Registration requests containing a role are rejected |
+| JWT algorithm | HS256 |
+| JWT lifetime | One hour |
+| JWT subject | User UUID |
+| Issuer | ticketing |
+| Audience | ticketing-api |
+| Authorization | Explicit role-to-authority mapping |
+| Session policy | Stateless |
+| CORS | Restricted to configured frontend origin |
+| Error format | RFC 9457 Problem Details |
+
+Additional safeguards include:
+
+- Identical login errors for incorrect passwords and unknown accounts.
+- Password verification work for unknown accounts to reduce timing differences.
+- Rejection of malformed, expired and incorrectly signed tokens.
+- Rejection of invalid issuer, audience, subject and role claims.
+- Strict JSON input handling.
+- Consistent authentication and authorization errors.
+- No custom JWT parser or authentication filter.
+
+### Signing secret
+
+A cryptographically random 48-byte signing key was generated and saved in your existing Git-ignored .env.
+
+Verified:
+
+- Existing database credentials were preserved.
+- The signing key was never displayed.
+- .env remains excluded from Git.
+- Neither the signing key nor database password appears in tracked files.
+- .env.example contains safe placeholders.
+
+No additional JWT configuration is required on your machine.
+
+## 3. Administrator seeding
+
+Admin seeding supports the following behavior.
+
+| Scenario | Result |
+|---|---|
+| Both admin settings absent | Application starts normally |
+| Valid credentials for a new admin | Admin created |
+| Existing admin | Existing account and password preserved |
+| Repeated startup | No duplicate account |
+| Existing ordinary user with the same email | Startup rejected |
+| Incomplete admin credentials | Startup rejected |
+| Invalid admin credentials | Startup rejected |
+
+I verified these behaviors using isolated PostgreSQL instances.
+
+Your actual development database has no test administrator or test user created by this work.
+
+## 4. Actual test results
+
+### Backend
+
+| Test suite | Passed | Failed |
+|---|---:|---:|
+| ArchitectureTest | 1 | 0 |
+| DatabaseSchemaTest | 25 | 0 |
+| HealthTest | 1 | 0 |
+| AuthApiTest | 9 | 0 |
+| AccessPolicyTest | 11 | 0 |
+| AdminSeedTest | 6 | 0 |
+| JwtConfigurationTest | 1 | 0 |
+| Total | 54 | 0 |
+
+Final clean Maven verification:
+
+Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+### Frontend regression
+
+Test Files  1 passed (1)
+Tests       4 passed (4)
+
+TypeScript compilation and the Vite production build also succeeded.
+
+No frontend source files were modified.
+
+### Important scenarios verified
+
+- Successful registration and login.
+- Duplicate and case-insensitive email registration.
+- Concurrent duplicate registrations producing exactly one successful account.
+- UTF-8 password boundaries at 7, 8, 72 and 73 bytes.
+- BCrypt persistence and sensitive-field exclusion.
+- Registration privilege escalation prevention.
+- JWT issuance and successful decoding.
+- Expired, malformed and incorrectly signed JWTs.
+- Incorrect issuer and audience.
+- Missing and invalid token claims.
+- USER and ADMIN authorization.
+- Admin seeding idempotency and conflicts.
+- CORS restrictions.
+- Consistent 401 and 403 responses.
+
+## 5. JaCoCo coverage
+
+Actual results from the final clean build:
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Instructions | 996 | 1,018 | 97.84% |
+| Lines | 181 | 185 | 97.84% |
+| Branches | 57 | 60 | 95.00% |
+| Methods | 57 | 61 | 93.44% |
+| Classes | 16 | 16 | 100% |
+
+These figures cover the backend production code currently implemented.
+
+Reports are available locally:
+
+- JaCoCo HTML coverage report (backend/target/site/jacoco/index.html)
+- Surefire test results (backend/target/surefire-reports/)
+
+## 6. Live application verification
+
+I started the packaged Spring Boot application on port 8080 against an isolated PostgreSQL 17.11 instance on port 5434.
+
+| Live verification | Result |
+|---|---|
+| Application startup | PASS |
+| Health endpoint | PASS |
+| User registration | PASS |
+| Duplicate registration | PASS |
+| User login | PASS |
+| Admin login | PASS |
+| Invalid credentials | PASS |
+| Missing authentication | PASS |
+| Unauthorized administrative operation | PASS |
+| JWT validation after restart | PASS |
+| Admin identity preserved after restart | PASS |
+| Conflicting admin seed rejected | PASS |
+
+Authorized requests reaching future event routes returned 404 because those endpoints have deliberately not been implemented. Unauthorized requests returned the expected 401 or 403.
+
+All temporary processes and database containers were stopped following verification.
+
+Ports 5434, 8080 and 5173 are free.
+
+## 7. Resolved dependencies
+
+| Dependency | Version |
+|---|---|
+| Spring Boot | 4.2.0 |
+| Spring Security | 7.2.0 |
+| Spring Security OAuth2 Resource Server | 7.2.0 |
+| Spring Security OAuth2 JOSE | 7.2.0 |
+| Spring Security Crypto | 7.2.0 |
+| Nimbus JOSE JWT | 10.9.1 |
+| Hibernate Validator | 9.1.6.Final |
+| PostgreSQL | 17.11 |
+| JUnit Jupiter | 6.1.3 |
+| Testcontainers | 2.0.5 |
+| JaCoCo | 0.8.16 |
+
+All new dependencies use Spring Boot's managed versions.
+
+## 8. TDD and local Git history
+
+The registration, authentication, authorization and admin-seeding tests were run before their corresponding implementations.
+
+The initial failing tests included nine identity tests, eleven access-policy tests and two admin-seeding tests. Their failures were verified and committed before implementation.
+
+### Phase 2 commits
+
+| Commit | Description |
+|---|---|
+| 1a4e119 | Test registration and login contracts |
+| 8a61309 | Test JWT claims, authorization and CORS |
+| d72e2e8 | Implement registration, login and stateless JWT security |
+| 7ed4820 | Test admin seeding and identity conflicts |
+| 0b3edc6 | Implement safe administrator seeding |
+| 0901641 | Verify signing-key length and encoding |
+| fb6ad34 | Strengthen token round-trip and invalid admin configuration tests |
+
+All seven commits retain Manjeet2684 as the primary author and contain the required assessment co-authorship trailer.
+
+The repository now has 16 local commits across both phases.
+
+- Working tree clean.
+- No Git author configuration changes.
+- No GitHub credential access.
+- No remote Git operations.
+- No pushes performed.
+
+## 9. Remaining issues
+
+There are no known blocking Phase 2 defects.
+
+One non-blocking Java warning remains concerning Mockito's dynamic agent loading and future JDK compatibility. It does not affect the current Java 21 build.
+
+The following remain intentionally deferred:
+
+- Event management and search — Phase 3.
+- Booking ownership and cancellation — Phase 4.
+- Frontend authentication screens — Phase 5.
+- Rate limiting and idempotency — optional Phase 7.
+- Final submission evidence — Phase 8.
+
+## USER ACTION REQUIRED
+
+### 1. Configure your own administrator account
+
+You can complete this when you need administrative access.
+
+Start PostgreSQL from the repository root:
+
+docker compose up -d --wait
+cd backend
+
+Open the Optional local admin instructions (README.md#optional-local-admin) and run the supplied PowerShell block.
+
+It prompts for your email and masks your password. Credentials are supplied through temporary process environment variables.
+
+Do not send your administrator password in chat.
+
+After successful startup, stop the application with Ctrl+C. Your administrator account will remain persisted, and subsequent normal startups require no admin credentials.
+
+### 2. Push the approved commits manually
+
+When ready:
+
+git push -u origin main
+
+Remote operations remain under your control.
+
+———
+
+# Final verdict — PHASE 2 COMPLETE ✅
+
+| Phase | Status |
+|---|---|
+| Phase 1 — Foundation | Complete |
+| Phase 2 — Authentication and JWT | Complete |
+| Phase 3 — Event management and search | Ready to begin |
+| Phases 4–8 | Pending |
+
+58 passing tests, 97.84% backend line coverage, seven new local commits and a clean working tree.
+
+I have stopped at the Phase 2 boundary.
+
+Phase 2 is approved. Continue directly with Phases 3–8 sequentially.
+
+Read and follow AGENTS.md, ARCHITECTURE.md and DECISIONS.md. I explicitly authorize automatic progression between phases after successful regression testing. Update the phase-stop rule in AGENTS.md accordingly. Do not stop after every phase for approval.
+
+### Phase 3 — Event management
+
+- Implement event creation, listing, search, update, deletion and seat addition.
+- Enforce admin authorization, normalized unique event codes, strict validation and capacity limits.
+- Implement all agreed search filters, date semantics and transactional locking.
+- Test all endpoints, authorization boundaries and invalid inputs.
+
+### Phase 4 — Booking engine
+
+- Implement booking, cancellation and My Bookings.
+- Preserve event-first locking, READ COMMITTED isolation, atomic inventory updates and historical price snapshots.
+- Enforce booking ownership and temporal restrictions.
+- Test 100 concurrent one-ticket requests for 10 seats, concurrent cancellation, deletion races, transaction rollback and lock-wait temporal boundaries.
+- Verify all inventory invariants against real PostgreSQL.
+
+### Phase 5 — User frontend
+
+- Implement registration, login, event dashboard, search, filters, booking dialog and My Bookings.
+- Implement authentication state, protected routes, private query-cache isolation and mutation handling.
+- Include proper loading, empty and error states.
+- Build a visually appealing, consistent, professional and responsive interface rather than a generic scaffold.
+
+### Phase 6 — Admin frontend
+
+- Implement event creation, editing, deletion and seat management.
+- Ensure responsive design, accessibility and meaningful frontend tests.
+- Verify complete user and administrator workflows in an actual browser against the running backend.
+
+### Phase 7 — Optional enhancements
+
+Implement idempotency and then rate limiting only if mandatory requirements are complete and sufficient budget remains. Otherwise explicitly defer this phase.
+
+### Phase 8 — Final verification
+
+- Audit every assessment requirement.
+- Run the complete backend and frontend regression suites.
+- Generate actual test and coverage reports.
+- Capture real application screenshots.
+- Complete README, setup instructions, architecture explanation and mandatory My AI Usage section.
+- Verify reproducibility using a clean local clone.
+- Identify missing original AI conversations for submission.
+
+### Engineering rules
+
+- Preserve the finalized architecture and technology stack.
+- Maintain genuine Red-Green-Refactor TDD and meaningful local commits.
+- Never modify applied Flyway migrations.
+- Fix regression failures before progressing.
+- Use isolated test credentials for automated and browser verification.
+- Do not wait for my personal admin credentials.
+- Avoid unnecessary abstractions, dependencies, AI branding, generic comments and redundant documentation.
+- Preserve mandatory AI co-authorship.
+- No GitHub credential access, remote Git operations or deployment.
+- Never fabricate test results or coverage.
+
+Continue autonomously through all remaining phases. Stop only for a genuine blocker requiring my intervention.
+
+Maintain local checkpoints so work can resume without repetition if the session is interrupted.
+
+At completion, provide a consolidated report of implemented features, tests, coverage, concurrency results, screenshots, local commits, known issues, assessment compliance and USER ACTION REQUIRED.
+
+Start Phase 3 immediately.
+
+• Context compacted
+# Implementation complete — Phases 3–8
+
+All mandatory application functionality is implemented and verified. The application passed regression testing and a fresh local clone verification.
+
+The repository is ready for your final submission review. Original AI conversation exports remain outstanding.
+
+## 1. Implementation summary
+
+| Phase | Status | Delivered |
+|---|---|---|
+| 3 — Event management | ✅ Complete | CRUD, search, filters, authorization, validation, seat management and locking |
+| 4 — Booking engine | ✅ Complete | Booking, cancellation, ownership, price snapshots, inventory consistency and concurrency tests |
+| 5 — User frontend | ✅ Complete | Authentication, dashboard, search, booking dialog and My Bookings |
+| 6 — Admin frontend | ✅ Complete | Event management, responsive layouts, accessibility and browser verification |
+| 7 — Optional enhancements | Deferred | Idempotency and rate limiting |
+| 8 — Final verification | ✅ Engineering complete | Regression testing, coverage, screenshots, README and reproducibility verification |
+
+Phase 7 was deferred under your mandatory-first condition because the required original AI history is still outstanding.
+
+## 2. Application preview
+
+### Event dashboard
+
+Event dashboard
+
+### Additional screenshots
+
+| Screen | Preview |
+|---|---|
+| Authentication | Sign in (docs/screenshots/sign-in.png) |
+| Mobile dashboard | Mobile events (docs/screenshots/mobile.png) |
+| Ticket booking | Booking dialog (docs/screenshots/booking.png) |
+| Booking history | My bookings (docs/screenshots/my-bookings.png) |
+| Administrator dashboard | Manage events (docs/screenshots/admin.png) |
+| Mobile administration | Edit event (docs/screenshots/edit-mobile.png) |
+
+All seven screenshots came from the running application. I visually inspected them against the design reference and verified that the clean-clone captures matched the earlier screenshots byte for byte.
+
+## 3. Actual regression results
+
+### Backend
+
+| Test suite | Passed |
+|---|---:|
+| Architecture | 1 |
+| Database schema | 25 |
+| Authentication | 9 |
+| Authorization and security | 9 |
+| Admin seeding | 6 |
+| JWT configuration | 1 |
+| Health | 1 |
+| Event management | 10 |
+| Booking engine | 8 |
+| Total | 70 |
+
+Failures: 0 · Errors: 0 · Skipped: 0
+
+### Frontend
+
+| Test suite | Passed |
+|---|---:|
+| Service health | 4 |
+| Customer workflows | 6 |
+| Administrator workflows | 5 |
+| Total | 15 |
+
+Combined automated tests: 85 passed.
+
+Additionally, the TypeScript compilation, production build and live Chrome workflow passed.
+
+## 4. Actual code coverage
+
+| Metric | Backend — JaCoCo | Frontend — Vitest V8 |
+|---|---:|---:|
+| Line coverage | 98.64% | 94.17% |
+| Branch coverage | 90.00% | 86.97% |
+| Method/function coverage | 96.92% | 87.34% |
+| Instruction/statement coverage | 98.24% | 88.31% |
+
+Reports generated and retained locally:
+
+- Assessment test report (docs/TEST-REPORT.md)
+- Backend JaCoCo report (test-results/95dccfd/jacoco/index.html)
+- Frontend coverage report (frontend/coverage/index.html)
+
+The assessment test report is committed. Generated HTML reports remain Git-ignored and reproducible.
+
+## 5. Concurrency verification
+
+All concurrency tests ran against real PostgreSQL 17.11.
+
+| Scenario | Actual verified result |
+|---|---|
+| 100 simultaneous requests for 10 seats | Exactly 10 successful bookings and 90 conflicts |
+| Overselling | Zero |
+| Remaining seats | Zero |
+| Confirmed tickets | Exactly 10 |
+| Concurrent cancellation | One success and one conflict |
+| Duplicate inventory restoration | Prevented |
+| Deletion racing booking | Only valid transaction outcomes accepted |
+| Booking insertion failure | Inventory decrement rolled back |
+| Cancellation seat restoration failure | Cancellation rolled back |
+| Booking lock wait across event start | Rejected |
+| Cancellation lock wait across event start | Rejected |
+
+The inventory invariant passed throughout:
+
+Available seats + Confirmed tickets = Total capacity
+
+The implementation preserves event-first locking, READ COMMITTED isolation, atomic inventory changes and immutable booking prices.
+
+The applied V1 migration remains unchanged.
+
+## 6. Live browser verification
+
+The automated Chrome workflow successfully completed:
+
+- Administrator login.
+- Creation of four events.
+- Event editing and seat addition.
+- Customer registration.
+- Event search and filtering.
+- Sold-out booking prevention.
+- Two-ticket booking with a ₹2,400 total.
+- Booking history and cancellation.
+- Restoration of all 38 available seats.
+- Private booking history isolation between accounts.
+- Event deletion with cancelled history preserved.
+- Mobile event editing and booking.
+
+All seven tested screen states reported zero automated accessibility violations under the configured WCAG 2.0 and 2.1 A/AA checks.
+
+Full cross-browser and manual accessibility certification remain outside this verification.
+
+## 7. Clean-clone reproducibility
+
+A fresh local clone was created from application commit 95dccfd, without copying .env, installed frontend dependencies or build outputs.
+
+| Verification | Result |
+|---|---|
+| Maven clean verify | ✅ Passed |
+| PostgreSQL container startup | ✅ Passed |
+| Flyway migration | ✅ Passed |
+| npm clean installation | ✅ Passed |
+| Frontend tests with coverage | ✅ Passed |
+| Production build | ✅ Passed |
+| Packaged Spring Boot startup | ✅ Passed |
+| Live browser workflow | ✅ Passed |
+| Screenshot reproduction | ✅ Identical |
+
+The temporary clone was removed after preserving the reports.
+
+The final documentation commit introduced no application code changes after verification.
+
+## 8. Local Git checkpoints
+
+All changes are committed locally.
+
+| Commit | Description |
+|---|---|
+| 63f1bdf | Automatic phase progression rules |
+| ccc76ec | Event management failing tests |
+| 50a75c5 | Event management implementation |
+| b4f550f | Booking and concurrency failing tests |
+| de6d0bb | Transactional booking implementation |
+| d1ca2b9 | Customer frontend failing tests |
+| 5f54cb0 | Customer frontend implementation |
+| 1185437 | Administrator frontend failing tests |
+| 95dccfd | Administrator frontend implementation |
+| 55b2e9f | Final documentation, screenshots and verification report |
+
+Repository status
+
+- Branch main
+- 26 total local commits
+- 10 new commits during this continuation
+- Clean working tree
+- Primary author preserved as Manjeet2684
+- Mandatory co-authorship formatting verified across all 26 commits
+- No unnecessary AI branding added
+- No GitHub credential access
+- No remote Git operations
+- No deployment
+
+The mandatory co-author trailers remain in Git history. GitHub may display attribution based on those trailers.
+
+## 9. Assessment compliance
+
+| Requirement | Status |
+|---|---|
+| Full-stack application | ✅ Complete |
+| Authentication and authorization | ✅ Complete |
+| Event management and search | ✅ Complete |
+| Booking and cancellation | ✅ Complete |
+| Concurrent inventory protection | ✅ Complete |
+| Real PostgreSQL persistence | ✅ Complete |
+| TDD and meaningful Git history | ✅ Complete |
+| Responsive customer and admin UI | ✅ Complete |
+| Automated tests and coverage | ✅ Complete |
+| README and setup instructions | ✅ Complete |
+| Architecture documentation | ✅ Complete |
+| Application screenshots | ✅ Complete |
+| My AI Usage section | ✅ Draft completed |
+| Mandatory AI co-authorship | ✅ Verified |
+| Original AI conversations | ⚠️ Outstanding |
+| Remote submission | Awaiting your manual action |
+
+### Documentation
+
+- README.md
+- ARCHITECTURE.md (docs/ARCHITECTURE.md)
+- DECISIONS.md (docs/DECISIONS.md)
+- TEST-REPORT.md (docs/TEST-REPORT.md)
+- AGENTS.md
+
+## 10. Remaining limitations
+
+- Optional idempotency and rate limiting were deferred.
+- OpenAPI UI and request-ID logging mentioned in the architecture blueprint remain unimplemented.
+- Hosted GitHub Actions execution has not been verified.
+- Browser verification covered Chrome.
+- The frontend uses sessionStorage for bearer tokens. The associated XSS trade-off is documented.
+
+No failing regression tests remain.
+
+# USER ACTION REQUIRED
+
+### 1. Preserve original AI conversations
+
+The prompts/ directory currently contains only .gitkeep.
+
+Add the complete original conversations from:
+
+- ChatGPT architecture planning and requirements analysis.
+- Claude architecture and design reviews.
+- Codex environment preparation and implementation sessions.
+- Any other AI-assisted assessment work.
+
+Use original exports or assessment-permitted share links. Do not replace the conversations with generated summaries.
+
+### 2. Review the My AI Usage section
+
+Review README.md and confirm that its first-person reflection accurately represents your experience.
+
+### 3. Push manually
+
+After adding and committing the required original conversations, push through your own terminal and verify GitHub Actions.
+
+No personal administrator credentials are required for automated verification.
+
+———
+
+## Final verdict
+
+Engineering readiness — READY
+
+Assessment submission readiness — PENDING ORIGINAL AI HISTORY AND MANUAL SUBMISSION
+
+The application is implemented, tested, documented and locally committed. All temporary verification services have stopped, and ports 5434, 8080 and 5173 are free.
+
+I have stopped after Phase 8.
+  Generated image
+
+# Files pasted by the user:
+
+## "We have completed Phases 1–8 locally. Perform the final pre-submission engineer…": [REDACTED_HOME].codex/attachments/[REDACTED_ATTACHMENT_ID]/Pasted text.txt
+
+## My request:
+
+.
+
+Final verdict — BLOCKED for assessment submission. The clean-clone engineering audit passed. The outstanding deliverable is the original AI conversation history. prompts/ contains only .gitkeep.
+
+| Verification | Actual result |
+|---|---|
+| Backend | Maven clean verify passed against PostgreSQL 17.11. 70 passed, 0 failed, 0 skipped. JaCoCo coverage was 98.64% lines, 90.00% branches. |
+| Frontend | npm ci, TypeScript compilation and the production build passed. 15 passed, 0 failed, 0 skipped. V8 coverage was 94.17% lines, 86.97% branches. |
+| Concurrency | The eight booking tests passed three times. Each 100-request race produced 10 bookings, 90 conflicts and zero seats remaining. Concurrent cancellation restored inventory once. Deletion races, forced rollbacks, price snapshots and exact-start lock waits passed on every run. |
+| Live Chrome | Registration, both roles, event management, search, booking, sold-out prevention, cancellation, seat restoration and account switching passed. A customer admin-write request returned 403. All seven screenshots matched byte for byte. Seven accessibility scans reported zero violations. |
+| Browser network | The completed workflow recorded zero unexpected HTTP or console errors. Chrome reported 17 cancelled GET requests during navigation and query cleanup. Two earlier audit attempts required reruns because I started Chrome before npm ci finished and a temporary test locator lost its rupee symbol. |
+| Environment | Compose validation passed. Temporary services stopped, and ports 5434, 8080 and 5173 were free after cleanup. |
+
+Security. The audit confirmed no application vulnerability requiring a fix. Tests covered invalid JWT signatures and claims, registration privilege escalation, owner-only cancellation, CORS, BCrypt boundaries, malformed JSON, numeric coercion and overflow. Search uses bound SQL parameters. Chrome displayed user-supplied markup as literal text and kept booking history isolated across accounts. The documented residual risk is that an injected same-origin script could read the bearer token from sessionStorage.
+
+Dependencies and secrets. npm audit reported zero advisories. OSV returned zero matches for the 126 resolved Maven application and test JARs. That Maven check covered the test classpath and excluded build-plugin internals. Across 117 unique Git file objects, the history scan found no matches for the checked local secrets, credential patterns or sensitive filenames. OSV query scope (https://google.github.io/osv.dev/post-v1-querybatch/) · npm audit scope (https://docs.npmjs.com/cli/v11/commands/npm-audit/)
+
+Authorization count. The drop from 11 to 9 came from replacing three simulated booking-route cases with real endpoint tests and adding a search-route case. Positive admin writes now run against real controllers. The real booking tests check anonymous rejection, successful authenticated operations and cross-owner denial. The shared security test still checks stateless responses. I found no meaningful loss of authorization coverage.
+
+Submission and Git. The required API, SPA, README, screenshots, test report, AI usage section and test-first history are present. All 26 commits retain your primary author identity and required co-author formatting. The repository has one root commit, dated 13 December 2026 at 13:48:19 IST. The Actions configuration was inspected and its build steps passed locally. Hosted CI awaits your push. Test report (docs/TEST-REPORT.md) · Backend coverage (test-results/final-audit-55b2e9f/jacoco/index.html) · Frontend coverage (test-results/final-audit-55b2e9f/coverage/index.html)
+
+Final local state: main is clean at 55b2e9f1fc5f955b67dad56ba9d10e5bd7e8c6aa. New commits: 0.
+
+## USER ACTION REQUIRED
+
+1. Add the original exports or assessment-permitted public share links for every ChatGPT planning, Claude review and Codex implementation and audit session, including this one, to prompts/. The PDF permits redaction of credentials, personal information and local paths.
+2. Check the first commit time above against your assessment receipt email, and confirm that the first-person My AI Usage reflection reflects your experience. README (README.md)
+3. From your terminal, commit the exports and push. The configured origin matches the repository URL you supplied. The command below includes the required attribution for this AI-assisted submission step.
+
+Set-Location '[REDACTED_HOME]\Desktop\event-ticket-booking-system'
+git add -- prompts/
+git diff --cached --stat
+git commit --cleanup=verbatim -m "docs: include original assessment conversations`n`n`nCo-authored-by: Codex <AI@users.noreply.github.com>"
+git push -u origin main
+
+After the push, verify the hosted Actions run and submit the public repository link.
+
+Perform a final repository hygiene and professional code-quality review before submission.
+
+The application is already implemented and tested. Do not redesign it or introduce new functionality.
+
+1. Inspect all tracked files and the repository structure.
+2. Remove unnecessary AI-generated boilerplate, irrelevant documentation, redundant comments, unused imports, dead code, abandoned experiments and unnecessary generated artifacts.
+3. Remove unnecessary AI branding, watermarks, promotional text, agent signatures and conversational language from application code, UI and technical documentation.
+4. Review AGENTS.md, ARCHITECTURE.md and DECISIONS.md. Keep them concise, technically meaningful and professionally written. Remove unnecessary agent-management commentary, repetitive explanations and conversational language without losing important engineering decisions or falsifying their provenance.
+5. Ensure the application follows consistent naming, formatting, clean coding practices and meaningful documentation.
+6. Review README.md for unnecessary AI-generated filler, exaggerated claims and repetitive content.
+7. Verify that no temporary files, debug logs, credentials, IDE caches, build artifacts or unrelated files are tracked.
+8. Preserve all mandatory assessment evidence, original AI conversations, accurate AI attribution, My AI Usage, screenshots, test reports and genuine Git history.
+9. Do not disguise AI usage or remove attribution required by the assessment.
+10. Do not make cosmetic code changes merely to make code appear human-written.
+
+Make only justified cleanup changes. Preserve existing functionality, architectural guarantees, security and test coverage.
+
+If executable code or configuration changes, run the affected regression tests.
+
+Create a meaningful local commit if changes are necessary. Do not rewrite Git history.
+
+Do not access GitHub credentials, perform remote operations or push anything.
+
+Return a concise report containing:
+
+- Unnecessary files removed.
+- Documentation cleaned.
+- Code-quality improvements.
+- Test results, if applicable.
+- Final Git status.
+- Remaining submission blockers.
+
+Do not introduce further work unless necessary. Our immediate objective is submission readiness.
+
+Reviewed all 83 tracked files and committed the cleanup locally as 21b528e. The main working tree is clean.
+
+- Files removed: None. The review found no tracked build artifacts, debug logs, IDE caches, credential files or abandoned experiments.
+- Documentation: Condensed AGENTS.md, ARCHITECTURE.md, DECISIONS.md and the README. Removed obsolete phase instructions and duplicate API descriptions, clarified which features shipped, and preserved design provenance, My AI Usage, screenshots and test reports. All internal documentation links passed validation.
+- Code quality: Removed two scaffold-era ArchUnit exceptions that allowed dependency checks to pass with empty packages. This was the only code change and affects tests only.
+- Verification: The affected ArchUnit test passed with zero failures or skips. TypeScript passed with unused-local and unused-parameter checks enabled. The previous full regression result remains 85 passed.
+
+Remaining submission blocker: prompts/ contains only .gitkeep. Add the original assessment conversation exports or permitted public share links, including this session, before submission.
+
+Complete the mandatory AI conversation evidence requirement before submission.
+
+Locate all original Codex sessions associated with this assignment, including environment preparation, architecture review, implementation, testing, security auditing and repository cleanup.
+
+Use public conversation share links wherever supported to avoid unnecessary repository clutter. Where sharing is unavailable, preserve the original session exports in prompts/ as required by the assessment.
+
+Keep the directory professionally organized. Do not include unrelated conversations, authentication files, unnecessary caches or unrelated account data.
+
+Do not summarize, reconstruct or alter original conversation history, except for permitted redaction of credentials, personal information and local paths.
+
+Identify which ChatGPT and Claude conversation links I must provide manually.
+
+Do not modify application code, rerun tests, access GitHub credentials or push anything.
+
+Report the remaining manual actions concisely.
+
+I found one local Codex session covering environment preparation, architecture review, implementation, testing, security auditing and repository cleanup. I preserved its original audit-request attachment byte-for-byte in local commit f494eef. The working tree is clean. Original attachment (prompts/codex/pre-submission-audit-request.txt)
+
+## USER ACTION REQUIRED
+
+1. Codex: After this turn finishes, run codex resume [REDACTED_SESSION_ID] from the repository root. In the Codex CLI, enter /export prompts/codex/assessment-session.md. This saves the native transcript, including this evidence request. Codex requires the turn to finish before export. Codex export instructions (https://developers.openai.com/codex/cli/slash-commands/#export-a-conversation-with-export)
+2. ChatGPT: Provide public share links for every assignment chat used for requirements analysis, architecture planning or roadmap decisions.
+3. Claude: Provide public share links for every assignment chat used for architecture review, critique of the proposed design or review of the accepted findings.
+
+Save the ChatGPT and Claude links in prompts/share-links.md, or include their original exports if sharing is unavailable. Commit those files and the Codex export before submission.
+■ This conversation is read-only or unavailable; no operation was sent.
+
+
+Inspect prompts/codex/assessment-session.jsonl for sensitive information. Our preliminary credential-pattern scan returned three matching lines.
+
+- Determine whether these matches are actual credentials, test tokens or harmless pattern references.
+- Scan for database passwords, JWT secrets, API keys, authentication tokens, personal information and private local paths.
+- Redact sensitive information only as permitted by the assessment.
+- Preserve the original conversation content and native JSONL format.
+- Leave the original session file outside the repository untouched.
+- Never display credential values in your response.
+- Verify that the resulting file is valid JSONL and suitable for public submission.
+
+Do not modify application code, rerun application tests, commit or push anything.
+
+Report the results concisely.
+
+I’ll inspect the repository copy without printing matched values, classify the three hits in context, and validate the JSONL before and after any permitted redactions.
+If you have the preliminary scan handy, please send only its regex or the three line numbers so I can match its findings exactly. Please omit the matching text and any values.
+The file contains 2,721 JSONL records. I found personal email and account identifiers, plus local paths. Credential-like strings also occur in encoded media and scanner code. I’ll redact the identifying data in the repository copy and check that the record order and structure survive the edits.
+
+Re: If you have the preliminary scan handy, please send only its regex or the three line numbers so I can match its findings exactly. Please omit the matching text and any values.
+
+github_pat_|ghp_|sk-proj-|BEGIN.*PRIVATE KEY|eyJ[A-Za-z0-9_-]+.[A-Za-z0-9_-]+.[A-Za-z0-9_-]+
+
+All three preliminary matches were false positives. Lines 290 and 2374 contain credential-scanning patterns. On line 2062, BEGIN.*PRIVATE KEY spans unrelated text. None of the three contains a credential or test token.
+
+I redacted personal email addresses, account identifiers, usernames, machine identifiers and private path prefixes from the repository copy. The scan found no confirmed API key, authentication token, private key, or occurrence of the configured database password or JWT signing secret. All 2,721 records still parse as JSONL in their original order. The external original was untouched. The repository copy remains untracked.
+
+Public submission is still pending. This JSONL is a raw runtime log containing internal records and opaque payloads that I could not verify as safe to publish. Use Codex’s native /export prompts/codex/assessment-session.md after this turn, review that transcript for permitted redactions, and submit it in place of the raw JSONL.
