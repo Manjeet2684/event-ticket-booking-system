@@ -86,5 +86,5 @@ it('renders a recoverable error and an empty result', async () => {
 it('clears the session when the server rejects a token', async () => {
   start('/bookings', 'USER', url => url === '/api/health' ? undefined : new Response(null, { status: 401 }))
   await waitFor(() => expect(sessionStorage.getItem('entry.session')).toBeNull())
-  expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy()
+  expect(await screen.findByRole('button', { name: 'Sign in' })).toBeTruthy()
 })

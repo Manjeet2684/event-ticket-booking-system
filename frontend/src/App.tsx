@@ -5,6 +5,7 @@ import { LogOut } from 'lucide-react'
 import { Account, ApiError, request, type Session } from './api'
 import { ServiceStatus } from './ServiceStatus'
 import { Events, Bookings } from './Events'
+import { Admin } from './Admin'
 
 const storageKey = 'entry.session'
 
@@ -86,13 +87,17 @@ function PrivateApp({ session, logout }: { session: Session; logout: () => void 
   return <Account value={session}><QueryClientProvider client={client}>
     <header><div className="wrap nav">
       <Link aria-label="entry home" to="/"><Brand /></Link>
-      <nav><NavLink to="/">Events</NavLink><NavLink to="/bookings">My bookings</NavLink></nav>
+      <nav>
+        <NavLink to="/">Events</NavLink><NavLink to="/bookings">My bookings</NavLink>
+        {session.role === 'ADMIN' && <NavLink to="/admin">Manage events</NavLink>}
+      </nav>
       <button className="plain" onClick={logout}><LogOut size={19} />Sign out</button>
     </div></header>
     <main className="wrap">
       <Routes>
         <Route path="/" element={<Events />} />
         <Route path="/bookings" element={<Bookings />} />
+        {session.role === 'ADMIN' && <Route path="/admin" element={<Admin />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </main>

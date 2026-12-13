@@ -29,8 +29,8 @@ it('creates an event in India time with numeric prices and seats', async () => {
   })) await user.type(dialog.getByLabelText(label), value)
   await user.click(dialog.getByText('Save event'))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  const call = fetcher.mock.calls.find(([, init]) => init.method === 'POST')
-  expect(JSON.parse(String(call?.[1].body))).toMatchObject({ startsAt: '2099-03-20T18:00+05:30',
+  const call = fetcher.mock.calls.find(([, init]) => init?.method === 'POST')
+  expect(JSON.parse(String(call?.[1]?.body))).toMatchObject({ startsAt: '2099-03-20T18:00+05:30',
     ticketPrice: 850.5, seatsAvailable: 24, eventCode: 'CLAY' })
 })
 
@@ -43,8 +43,8 @@ it('keeps inventory out of edits and preserves the original start instant', asyn
   await user.clear(input)
   await user.type(input, 'Renamed')
   await user.click(screen.getByText('Save changes'))
-  const call = fetcher.mock.calls.find(([, init]) => init.method === 'PUT')
-  const payload = JSON.parse(String(call?.[1].body))
+  const call = fetcher.mock.calls.find(([, init]) => init?.method === 'PUT')
+  const payload = JSON.parse(String(call?.[1]?.body))
   expect(payload.name).toBe('Renamed')
   expect(payload.seatsAvailable).toBeUndefined()
   expect(Date.parse(payload.startsAt)).toBe(Date.parse(event.startsAt))
@@ -59,7 +59,7 @@ it('bounds added seats by total capacity and uses the dedicated route', async ()
   await user.type(input, '3')
   await user.click(screen.getByText('Confirm addition'))
   expect(fetcher.mock.calls.some(([path, init]) =>
-    path === '/api/events/event-1/add-seats' && init.body === '{"seats":3}')).toBe(true)
+    path === '/api/events/event-1/add-seats' && init?.body === '{"seats":3}')).toBe(true)
 })
 
 it('keeps the confirmation open on a deletion conflict and supports closing it', async () => {

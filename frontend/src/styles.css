@@ -78,11 +78,38 @@ nav a.active::after { content: ""; position: absolute; left: -5%; bottom: -1px; 
 .info p { gap: .4em; font-weight: 550; font-size: clamp(1rem,1.55vw,1.4rem) }
 .info small { display: block; font-weight: 850; letter-spacing: .095em; margin-top: .6em; font-size: clamp(.76rem,1.08vw,1rem) }
 .actions { gap: clamp(1rem, 3vw, 3rem) }
+@media (min-width: 1050px) {
+  .actions > div { min-width: 8.4rem; text-align: right }
+  .heading h1 { font-size: clamp(4.8rem, 7.2vw, 6.9rem); letter-spacing: -.055em }
+}
 .actions strong { font-size: clamp(1.4rem,2.35vw,2.1rem); letter-spacing: -.04em; font-weight: 820 }
 .actions p { font-size: clamp(.94rem,1.38vw,1.25rem); color: #58575c; font-weight: 500 }
 .actions p.low { color: #aa3b08; font-weight: 700 }
 .actions button { min-width: clamp(6.5rem,10vw,9rem); font-size: clamp(1rem,1.42vw,1.32rem); padding-inline: 1em }
 .confirmed { color: #126137 }
+
+.fields { grid-template-columns: repeat(2, minmax(0,1fr)) }
+.admin-bar, .tools { display: flex; align-items: center; gap: 1rem }
+.admin-bar { justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap }
+.admin-bar [role=status] { color: #126137; font-weight: 700 }
+.management { display: grid; grid-template-columns: minmax(0,1fr) 22% auto; gap: 1.4rem; align-items: center; padding-block: 1.5rem; border-top: 1px solid var(--line) }
+.management .info time { font-size: .95rem }
+.management .info h2 { font-size: 1.7rem }
+.management .info p { font-size: 1rem }
+.management .info small { font-size: .8rem }
+.management strong { font-size: 1.3rem }
+.tools .plain { color: #a22216 }
+@media (max-width: 920px) {
+  .management { grid-template-columns: 1fr; gap: .8rem }
+  .tools { flex-wrap: wrap; gap: .8rem }
+  .tools button { padding-inline: .7rem }
+  nav { gap: 1rem }
+}
+@media (max-width: 420px) {
+  .fields { grid-template-columns: minmax(0,1fr) }
+  .tools button { font-size: .9rem }
+  nav { justify-content: space-between; gap: .5rem; font-size: .82rem }
+}
 .poster {
   --cream: #fbf0d9; --black: #19191a;
   position: relative; overflow: hidden; aspect-ratio: 2.65; width: 100%;
@@ -159,4 +186,5 @@ dialog h2, .empty h2 { font-size: 2rem }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important }
+
 }
