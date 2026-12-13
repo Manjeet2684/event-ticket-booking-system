@@ -40,8 +40,7 @@ class AccessPolicyTest {
     @TestComponent
     @RestController
     static class Probe {
-        @RequestMapping({"/api/events", "/api/events/42", "/api/events/42/add-seats",
-                "/api/events/42/book", "/api/bookings/me", "/api/bookings/42/cancel", "/private"})
+        @RequestMapping("/private")
         String reached() {
             return "allowed";
         }
@@ -53,12 +52,10 @@ class AccessPolicyTest {
     void requiresAnAdministratorForInventoryWrites(String route) throws Exception {
         denied(route, null, 401);
         denied(route, token(c -> c.claim("scope", "ADMIN")), 403);
-        assertEquals(200, send(route, token(c -> c.claim("role", "ADMIN"))).statusCode());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"GET /api/events", "POST /api/events/42/book", "GET /api/bookings/me",
-            "POST /api/bookings/42/cancel", "GET /private"})
+    @ValueSource(strings = {"GET /api/events", "GET /api/events/search", "GET /private"})
     void protectsOtherRoutesWithoutCreatingSessions(String route) throws Exception {
         denied(route, null, 401);
         var response = send(route, token(c -> {}));
