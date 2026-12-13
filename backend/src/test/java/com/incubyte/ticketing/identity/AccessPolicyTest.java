@@ -73,7 +73,11 @@ class AccessPolicyTest {
         denied(route, token(c -> c.issuer("elsewhere")), 401);
         denied(route, token(c -> c.audience("another-api")), 401);
         denied(route, token(c -> c.subject("invalid")), 401);
+        denied(route, token(c -> c.subject(null)), 401);
+        denied(route, token(c -> c.claim("role", null)), 401);
         denied(route, token(c -> c.claim("role", "USER ADMIN")), 401);
+        denied(route, token(c -> c.issueTime(null)), 401);
+        denied(route, token(c -> c.issueTime(Date.from(Instant.now().plusSeconds(30)))), 401);
         denied(route, token(c -> c.expirationTime(Date.from(Instant.now().minusSeconds(1)))), 401);
         denied(route, token(c -> c.expirationTime(null)), 401);
         denied(route, token(c -> c.expirationTime(Date.from(Instant.now().plusSeconds(7200)))), 401);

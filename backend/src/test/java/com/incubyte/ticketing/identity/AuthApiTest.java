@@ -22,6 +22,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.jdbc.Sql;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -31,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         useMainMethod = SpringBootTest.UseMainMethod.ALWAYS)
 @Import(PostgresTestConfiguration.class)
-@Sql(statements = "DELETE FROM users", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+@Sql(statements = "DELETE FROM users WHERE email = 'sam@example.org'", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 class AuthApiTest {
     private static final String EMAIL = "sam@example.org";
     private static final String PASSWORD = "a unique test passphrase";
@@ -39,6 +40,7 @@ class AuthApiTest {
 
     @LocalServerPort int port;
     @Autowired JdbcClient jdbc;
+    @Autowired JwtDecoder decoder;
 
     @Test
     void registersAnOrdinaryUserAndIssuesAnHourLongTokenForTheStoredIdentity() throws Exception {
@@ -59,7 +61,9 @@ class AuthApiTest {
         var session = json.readTree(login.body());
         assertEquals(3, session.size());
         assertEquals("USER", session.get("role").asString());
-        var token = SignedJWT.parse(session.get("token").asString());
+        var encoded = session.get("token").asString();
+        assertEquals(id.toString(), decoder.decode(encoded).getSubject());
+        var token = SignedJWT.parse(encoded);
         var claims = token.getJWTClaimsSet();
         assertEquals("HS256", token.getHeader().getAlgorithm().getName());
         assertEquals(id.toString(), claims.getSubject());
