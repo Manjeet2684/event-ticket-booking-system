@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class IdentityService {
@@ -22,9 +23,22 @@ public class IdentityService {
     }
 
     public Optional<User> register(Registration request) {
-        var user = new User(UUID.randomUUID(), request.name(), request.email(),
-                passwords.encode(request.password()), User.Role.USER);
+        var user = newUser(request, User.Role.USER);
         return users.insertIfAbsent(user) ? Optional.of(user) : Optional.empty();
+    }
+
+    @Transactional
+    public void seedAdmin(Registration request) {
+        if (users.insertIfAbsent(newUser(request, User.Role.ADMIN))) return;
+        var existing = users.findByEmail(request.email()).orElseThrow();
+        if (existing.role() != User.Role.ADMIN) {
+            throw new IllegalStateException("The configured admin email belongs to a non-admin account.");
+        }
+    }
+
+    private User newUser(Registration request, User.Role role) {
+        return new User(UUID.randomUUID(), request.name(), request.email(),
+                passwords.encode(request.password()), role);
     }
 
     public Optional<TokenIssuer.Session> login(String email, String password) {
