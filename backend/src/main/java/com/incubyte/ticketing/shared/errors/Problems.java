@@ -5,6 +5,9 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import java.util.TreeMap;
 
 @RestControllerAdvice
 public class Problems {
@@ -14,8 +17,23 @@ public class Problems {
         return problem;
     }
 
-    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ExceptionHandler(RuleViolation.class)
+    ProblemDetail violation(RuleViolation violation) {
+        return of(HttpStatus.valueOf(violation.status), violation.code, violation.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ProblemDetail invalidFields(MethodArgumentNotValidException exception) {
+        var fields = new TreeMap<String, String>();
+        exception.getFieldErrors().forEach(error -> fields.putIfAbsent(error.getField(),
+                error.isBindingFailure() ? "Invalid value" : error.getDefaultMessage()));
+        var problem = of(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Check the indicated fields.");
+        problem.setProperty("errors", fields);
+        return problem;
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
     ProblemDetail unreadableBody() {
-        return of(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "The request body is invalid.");
+        return of(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "The request is invalid.");
     }
 }
