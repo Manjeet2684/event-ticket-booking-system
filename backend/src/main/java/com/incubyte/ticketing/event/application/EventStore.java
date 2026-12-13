@@ -11,5 +11,7 @@ public interface EventStore {
     Event lock(UUID id, boolean deleting);
     Event update(UUID id, EventInput input, OffsetDateTime now);
     Event add(UUID id, int seats, OffsetDateTime now);
+    java.math.BigDecimal take(UUID id, int tickets, OffsetDateTime now);
+    void restore(UUID id, int tickets, OffsetDateTime now);
     void delete(UUID id, OffsetDateTime now);
 }

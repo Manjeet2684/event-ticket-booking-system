@@ -92,6 +92,23 @@ class JdbcEventStore implements EventStore {
     }
 
     @Override
+    public java.math.BigDecimal take(UUID id, int tickets, OffsetDateTime now) {
+        return jdbc.sql("""
+                UPDATE events SET seats_available = seats_available - ?, updated_at = ?
+                WHERE id = ? AND deleted_at IS NULL AND starts_at > ? AND seats_available >= ?
+                RETURNING ticket_price
+                """).params(tickets, now, id, now, tickets).query(java.math.BigDecimal.class).optional()
+                .orElseThrow(() -> new RuleViolation(409, "INSUFFICIENT_SEATS", "Not enough seats remain."));
+    }
+
+    @Override
+    public void restore(UUID id, int tickets, OffsetDateTime now) {
+        int changed = jdbc.sql("UPDATE events SET seats_available = seats_available + ?, updated_at = ? WHERE id = ?")
+                .params(tickets, now, id).update();
+        if (changed != 1) throw new IllegalStateException("Locked event disappeared");
+    }
+
+    @Override
     public void delete(UUID id, OffsetDateTime now) {
         boolean history = jdbc.sql("SELECT EXISTS (SELECT 1 FROM bookings WHERE event_id = ?)")
                 .param(id).query(Boolean.class).single();

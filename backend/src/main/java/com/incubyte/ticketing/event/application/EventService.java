@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional(isolation = Isolation.READ_COMMITTED)
-public class EventService {
+public class EventService implements EventInventory {
     private final EventStore store;
     private final Clock clock;
 
@@ -64,7 +64,22 @@ public class EventService {
         return store.add(id, seats, now);
     }
 
-    OffsetDateTime checkUpcoming(Event event) {
+    @Override
+    public OffsetDateTime lockUpcoming(UUID id) {
+        return checkUpcoming(store.lock(id, false));
+    }
+
+    @Override
+    public java.math.BigDecimal take(UUID id, int tickets, OffsetDateTime now) {
+        return store.take(id, tickets, now);
+    }
+
+    @Override
+    public void restore(UUID id, int tickets, OffsetDateTime now) {
+        store.restore(id, tickets, now);
+    }
+
+    private OffsetDateTime checkUpcoming(Event event) {
         var now = now();
         if (event.started(now)) throw new RuleViolation(409, "EVENT_STARTED", "The event has already started.");
         return now;
